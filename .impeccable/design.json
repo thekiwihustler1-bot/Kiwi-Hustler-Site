@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T06:02:18Z",
+  "title": "Design System: The Kiwi Hustler",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Studio Black",
+        "theme": "light",
+        "cssVar": "--primary",
+        "pair": "primary-dark",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222523",
+          "#404341",
+          "#5e615f",
+          "#808482",
+          "#a2a6a3",
+          "#c8cbc9",
+          "#edefee"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Primary",
+        "theme": "light",
+        "cssVar": "--on-primary",
+        "pair": "on-primary-dark",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "hover-bg": {
+        "role": "primary",
+        "displayName": "Hover Sage",
+        "theme": "light",
+        "cssVar": "--hover-bg",
+        "pair": "hover-bg-dark",
+        "tonalRamp": [
+          "#060e07",
+          "#18291c",
+          "#314937",
+          "#4d6853",
+          "#6f8c75",
+          "#92ad97",
+          "#bcd1c0",
+          "#e6f2e8"
+        ]
+      },
+      "hover-ink": {
+        "role": "primary",
+        "displayName": "Hover Ink",
+        "theme": "light",
+        "cssVar": "--hover-ink",
+        "pair": "hover-ink-dark",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Working Sage",
+        "theme": "light",
+        "cssVar": "--sage",
+        "pair": "sage-dark",
+        "tonalRamp": [
+          "#060e07",
+          "#18291c",
+          "#314937",
+          "#4d6853",
+          "#6f8c75",
+          "#92ad97",
+          "#bcd1c0",
+          "#e6f2e8"
+        ]
+      },
+      "sage-soft": {
+        "role": "secondary",
+        "displayName": "Soft Sage",
+        "theme": "light",
+        "cssVar": "--sage-soft",
+        "pair": "sage-soft-dark",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "on-sage": {
+        "role": "secondary",
+        "displayName": "On Sage",
+        "theme": "light",
+        "cssVar": "--on-sage",
+        "pair": "on-sage-dark",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "sel": {
+        "role": "secondary",
+        "displayName": "Selection Mist",
+        "theme": "light",
+        "cssVar": "--sel",
+        "pair": "sel-dark",
+        "tonalRamp": [
+          "#090c07",
+          "#1f271c",
+          "#3c4637",
+          "#596553",
+          "#7b8875",
+          "#9da997",
+          "#c4cec0",
+          "#ebf1e8"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus Sage",
+        "theme": "light",
+        "cssVar": "--focus",
+        "pair": "focus-dark",
+        "tonalRamp": [
+          "#060e07",
+          "#18291c",
+          "#314937",
+          "#4d6853",
+          "#6f8c75",
+          "#92ad97",
+          "#bcd1c0",
+          "#e6f2e8"
+        ]
+      },
+      "clay": {
+        "role": "tertiary",
+        "displayName": "Referral Clay",
+        "theme": "light",
+        "cssVar": "--clay",
+        "pair": "clay-dark",
+        "tonalRamp": [
+          "#1b0300",
+          "#440f01",
+          "#732409",
+          "#9c4024",
+          "#c46448",
+          "#e3896f",
+          "#fcb8a4",
+          "#fee9e3"
+        ]
+      },
+      "clay-tint": {
+        "role": "tertiary",
+        "displayName": "Clay Wash",
+        "theme": "light",
+        "cssVar": "--clay-tint",
+        "pair": "clay-tint-dark",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2a221e",
+          "#4a403a",
+          "#6a5d57",
+          "#8d8079",
+          "#aea29b",
+          "#d2c8c3",
+          "#f3edea"
+        ]
+      },
+      "clay-line": {
+        "role": "tertiary",
+        "displayName": "Clay Hairline",
+        "theme": "light",
+        "cssVar": "--clay-line",
+        "pair": "clay-line-dark",
+        "tonalRamp": [
+          "#110906",
+          "#302018",
+          "#533c31",
+          "#755a4c",
+          "#997c6e",
+          "#b99e91",
+          "#dbc5bb",
+          "#f9ebe5"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Sage Mist Ground",
+        "theme": "light",
+        "cssVar": "--bg",
+        "pair": "bg-dark",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232422",
+          "#42433f",
+          "#5f615d",
+          "#82847f",
+          "#a4a5a1",
+          "#cacbc8",
+          "#eeefed"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "theme": "light",
+        "cssVar": "--surface",
+        "pair": "surface-dark",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Pale Sage Tint",
+        "theme": "light",
+        "cssVar": "--tint",
+        "pair": "tint-dark",
+        "tonalRamp": [
+          "#0a0c09",
+          "#222520",
+          "#40443d",
+          "#5e625a",
+          "#80857d",
+          "#a2a69f",
+          "#c8ccc6",
+          "#edefeb"
+        ]
+      },
+      "tint-2": {
+        "role": "neutral",
+        "displayName": "Deeper Sage Tint",
+        "theme": "light",
+        "cssVar": "--tint-2",
+        "pair": "tint-2-dark",
+        "tonalRamp": [
+          "#0a0c09",
+          "#22251f",
+          "#3f443c",
+          "#5d6358",
+          "#7f867b",
+          "#a1a79d",
+          "#c8ccc4",
+          "#edefeb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "theme": "light",
+        "cssVar": "--ink",
+        "pair": "ink-dark",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222523",
+          "#404341",
+          "#5e615f",
+          "#808482",
+          "#a2a6a3",
+          "#c8cbc9",
+          "#edefee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Moss",
+        "theme": "light",
+        "cssVar": "--muted",
+        "pair": "muted-dark",
+        "tonalRamp": [
+          "#090c09",
+          "#202621",
+          "#3d453d",
+          "#5a635b",
+          "#7c867d",
+          "#9ea89f",
+          "#c5cdc6",
+          "#ebf0ec"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "theme": "light",
+        "cssVar": "--line",
+        "pair": "line-dark",
+        "tonalRamp": [
+          "#0a0c09",
+          "#222520",
+          "#40443d",
+          "#5d625a",
+          "#80857c",
+          "#a1a69e",
+          "#c8ccc5",
+          "#edefeb"
+        ]
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Control Hairline",
+        "theme": "light",
+        "cssVar": "--line-2",
+        "pair": "line-2-dark",
+        "tonalRamp": [
+          "#0a0c08",
+          "#21261e",
+          "#3e453a",
+          "#5c6357",
+          "#7e8679",
+          "#a0a79b",
+          "#c7cdc3",
+          "#ecf0ea"
+        ]
+      },
+      "lvl-off": {
+        "role": "neutral",
+        "displayName": "Level Off",
+        "theme": "light",
+        "cssVar": "--lvl-off",
+        "pair": "lvl-off-dark",
+        "tonalRamp": [
+          "#090c08",
+          "#20261e",
+          "#3d453a",
+          "#5a6457",
+          "#7c8779",
+          "#9ea89b",
+          "#c5cdc3",
+          "#ebf0ea"
+        ]
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Promo Band",
+        "theme": "light",
+        "cssVar": "--band",
+        "pair": "band-dark",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222523",
+          "#404341",
+          "#5e615f",
+          "#808482",
+          "#a2a6a3",
+          "#c8cbc9",
+          "#edefee"
+        ]
+      },
+      "on-band": {
+        "role": "neutral",
+        "displayName": "On Band",
+        "theme": "light",
+        "cssVar": "--on-band",
+        "pair": "on-band-dark",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "band-muted": {
+        "role": "neutral",
+        "displayName": "Band Muted Text",
+        "theme": "light",
+        "cssVar": "--band-muted",
+        "pair": "band-muted-dark",
+        "tonalRamp": [
+          "#090c09",
+          "#21261f",
+          "#3d453c",
+          "#5b6359",
+          "#7d867b",
+          "#9fa89d",
+          "#c6cdc4",
+          "#ecf0eb"
+        ]
+      },
+      "band-btn": {
+        "role": "secondary",
+        "displayName": "Band Button",
+        "theme": "light",
+        "cssVar": "--band-btn",
+        "pair": "band-btn-dark",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "on-band-btn": {
+        "role": "neutral",
+        "displayName": "On Band Button",
+        "theme": "light",
+        "cssVar": "--on-band-btn",
+        "pair": "on-band-btn-dark",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222523",
+          "#404341",
+          "#5e615f",
+          "#808482",
+          "#a2a6a3",
+          "#c8cbc9",
+          "#edefee"
+        ]
+      },
+      "section-income": {
+        "role": "categorical",
+        "displayName": "Income Section Dot",
+        "theme": "light",
+        "source": "SECTIONS array in the page script (color field)",
+        "pair": "section-income-dark",
+        "tonalRamp": [
+          "#060e07",
+          "#18291c",
+          "#314937",
+          "#4d6853",
+          "#6f8c75",
+          "#92ad97",
+          "#bcd1c0",
+          "#e6f2e8"
+        ]
+      },
+      "section-expenses": {
+        "role": "categorical",
+        "displayName": "Expenses Section Dot",
+        "theme": "light",
+        "source": "SECTIONS array in the page script (color field)",
+        "pair": "section-expenses-dark",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222523",
+          "#404341",
+          "#5e615f",
+          "#808482",
+          "#a2a6a3",
+          "#c8cbc9",
+          "#edefee"
+        ]
+      },
+      "section-fun": {
+        "role": "categorical",
+        "displayName": "Fun for Less Section Dot",
+        "theme": "light",
+        "source": "SECTIONS array in the page script (color field)",
+        "pair": "section-fun-dark",
+        "tonalRamp": [
+          "#110a00",
+          "#302103",
+          "#563d06",
+          "#7c5a0e",
+          "#a27c31",
+          "#c29f5e",
+          "#e3c695",
+          "#fdeccf"
+        ]
+      },
+      "section-gov": {
+        "role": "categorical",
+        "displayName": "Government Money Section Dot",
+        "theme": "light",
+        "source": "SECTIONS array in the page script (color field)",
+        "pair": "section-gov-dark",
+        "tonalRamp": [
+          "#040d12",
+          "#122732",
+          "#2a4656",
+          "#446578",
+          "#67899c",
+          "#8aaabc",
+          "#b6cfdd",
+          "#e2f1fa"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Pale Sage (dark primary)",
+        "theme": "dark",
+        "cssVar": "--primary",
+        "pair": "primary",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "on-primary-dark": {
+        "role": "primary",
+        "displayName": "On Primary (dark)",
+        "theme": "dark",
+        "cssVar": "--on-primary",
+        "pair": "on-primary",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#414341",
+          "#5f615f",
+          "#818481",
+          "#a3a5a3",
+          "#c9cbc9",
+          "#edefed"
+        ]
+      },
+      "hover-bg-dark": {
+        "role": "primary",
+        "displayName": "Hover Bone (dark)",
+        "theme": "dark",
+        "cssVar": "--hover-bg",
+        "pair": "hover-bg",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232522",
+          "#41433f",
+          "#5f615c",
+          "#82847f",
+          "#a3a5a0",
+          "#c9cbc7",
+          "#eeefec"
+        ]
+      },
+      "hover-ink-dark": {
+        "role": "primary",
+        "displayName": "Hover Ink (dark)",
+        "theme": "dark",
+        "cssVar": "--hover-ink",
+        "pair": "hover-ink",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#414341",
+          "#5f615f",
+          "#818481",
+          "#a3a5a3",
+          "#c9cbc9",
+          "#edefed"
+        ]
+      },
+      "sage-dark": {
+        "role": "secondary",
+        "displayName": "Working Sage (dark)",
+        "theme": "dark",
+        "cssVar": "--sage",
+        "pair": "sage",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "sage-soft-dark": {
+        "role": "secondary",
+        "displayName": "Soft Sage (dark)",
+        "theme": "dark",
+        "cssVar": "--sage-soft",
+        "pair": "sage-soft",
+        "tonalRamp": [
+          "#060e05",
+          "#192916",
+          "#33492e",
+          "#4f6949",
+          "#718c6b",
+          "#94ad8e",
+          "#bdd1b9",
+          "#e6f3e4"
+        ]
+      },
+      "on-sage-dark": {
+        "role": "secondary",
+        "displayName": "On Sage (dark)",
+        "theme": "dark",
+        "cssVar": "--on-sage",
+        "pair": "on-sage",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#414341",
+          "#5f615f",
+          "#818481",
+          "#a3a5a3",
+          "#c9cbc9",
+          "#edefed"
+        ]
+      },
+      "sel-dark": {
+        "role": "secondary",
+        "displayName": "Selection Mist (dark)",
+        "theme": "dark",
+        "cssVar": "--sel",
+        "pair": "sel",
+        "tonalRamp": [
+          "#070d06",
+          "#1c281a",
+          "#374834",
+          "#546750",
+          "#768a72",
+          "#98ab94",
+          "#c1d0bd",
+          "#e8f2e6"
+        ]
+      },
+      "focus-dark": {
+        "role": "secondary",
+        "displayName": "Focus Sage (dark)",
+        "theme": "dark",
+        "cssVar": "--focus",
+        "pair": "focus",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "clay-dark": {
+        "role": "tertiary",
+        "displayName": "Peach Clay (dark)",
+        "theme": "dark",
+        "cssVar": "--clay",
+        "pair": "clay",
+        "tonalRamp": [
+          "#150703",
+          "#371c0e",
+          "#5e3724",
+          "#82533d",
+          "#a7765f",
+          "#c79983",
+          "#e7c1b0",
+          "#feeae1"
+        ]
+      },
+      "clay-tint-dark": {
+        "role": "tertiary",
+        "displayName": "Deep Clay Wash (dark)",
+        "theme": "dark",
+        "cssVar": "--clay-tint",
+        "pair": "clay-tint",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b221e",
+          "#4c3f39",
+          "#6c5d56",
+          "#907f78",
+          "#b0a19a",
+          "#d4c8c2",
+          "#f4ede9"
+        ]
+      },
+      "clay-line-dark": {
+        "role": "tertiary",
+        "displayName": "Clay Hairline (dark)",
+        "theme": "dark",
+        "cssVar": "--clay-line",
+        "pair": "clay-line",
+        "tonalRamp": [
+          "#110906",
+          "#302019",
+          "#533c33",
+          "#75594f",
+          "#997c70",
+          "#b99e93",
+          "#dbc5bc",
+          "#f9ebe6"
+        ]
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Night Ground (dark)",
+        "theme": "dark",
+        "cssVar": "--bg",
+        "pair": "bg",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#414341",
+          "#5f615f",
+          "#818481",
+          "#a3a5a3",
+          "#c9cbc9",
+          "#edefed"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Night Surface (dark)",
+        "theme": "dark",
+        "cssVar": "--surface",
+        "pair": "surface",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222522",
+          "#40443f",
+          "#5d625d",
+          "#808580",
+          "#a1a6a1",
+          "#c8ccc8",
+          "#edefed"
+        ]
+      },
+      "tint-dark": {
+        "role": "neutral",
+        "displayName": "Night Tint (dark)",
+        "theme": "dark",
+        "cssVar": "--tint",
+        "pair": "tint",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#212521",
+          "#3e443e",
+          "#5c635c",
+          "#7e867e",
+          "#a0a7a0",
+          "#c7ccc7",
+          "#ecefec"
+        ]
+      },
+      "tint-2-dark": {
+        "role": "neutral",
+        "displayName": "Deeper Night Tint (dark)",
+        "theme": "dark",
+        "cssVar": "--tint-2",
+        "pair": "tint-2",
+        "tonalRamp": [
+          "#090c09",
+          "#202620",
+          "#3d453d",
+          "#5a635a",
+          "#7d867d",
+          "#9fa79e",
+          "#c6cdc6",
+          "#ebf0eb"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Bone Ink (dark)",
+        "theme": "dark",
+        "cssVar": "--ink",
+        "pair": "ink",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232522",
+          "#41433f",
+          "#5f615c",
+          "#82847f",
+          "#a3a5a0",
+          "#c9cbc7",
+          "#eeefec"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Moss (dark)",
+        "theme": "dark",
+        "cssVar": "--muted",
+        "pair": "muted",
+        "tonalRamp": [
+          "#090c09",
+          "#202620",
+          "#3d453c",
+          "#5a6359",
+          "#7d867c",
+          "#9fa89e",
+          "#c6cdc5",
+          "#ebf0eb"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "theme": "dark",
+        "cssVar": "--line",
+        "pair": "line",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#212521",
+          "#3e443e",
+          "#5c635c",
+          "#7e857e",
+          "#a0a7a0",
+          "#c7ccc7",
+          "#ecefec"
+        ]
+      },
+      "line-2-dark": {
+        "role": "neutral",
+        "displayName": "Control Hairline (dark)",
+        "theme": "dark",
+        "cssVar": "--line-2",
+        "pair": "line-2",
+        "tonalRamp": [
+          "#090c09",
+          "#202620",
+          "#3d453d",
+          "#5b635b",
+          "#7d867d",
+          "#9fa79f",
+          "#c6cdc6",
+          "#ecf0ec"
+        ]
+      },
+      "lvl-off-dark": {
+        "role": "neutral",
+        "displayName": "Level Off (dark)",
+        "theme": "dark",
+        "cssVar": "--lvl-off",
+        "pair": "lvl-off",
+        "tonalRamp": [
+          "#090c08",
+          "#1f261f",
+          "#3c463b",
+          "#586457",
+          "#7b877a",
+          "#9da89c",
+          "#c4cec3",
+          "#ebf0ea"
+        ]
+      },
+      "band-dark": {
+        "role": "neutral",
+        "displayName": "Pale Sage Band (dark)",
+        "theme": "dark",
+        "cssVar": "--band",
+        "pair": "band",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "on-band-dark": {
+        "role": "neutral",
+        "displayName": "On Band (dark)",
+        "theme": "dark",
+        "cssVar": "--on-band",
+        "pair": "on-band",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#414341",
+          "#5f615f",
+          "#818481",
+          "#a3a5a3",
+          "#c9cbc9",
+          "#edefed"
+        ]
+      },
+      "band-muted-dark": {
+        "role": "neutral",
+        "displayName": "Band Muted Text (dark)",
+        "theme": "dark",
+        "cssVar": "--band-muted",
+        "pair": "band-muted",
+        "tonalRamp": [
+          "#080d08",
+          "#1e271d",
+          "#3a4639",
+          "#566555",
+          "#798877",
+          "#9baa99",
+          "#c3cec2",
+          "#eaf1e9"
+        ]
+      },
+      "band-btn-dark": {
+        "role": "secondary",
+        "displayName": "Band Button (dark)",
+        "theme": "dark",
+        "cssVar": "--band-btn",
+        "pair": "band-btn",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#414341",
+          "#5f615f",
+          "#818481",
+          "#a3a5a3",
+          "#c9cbc9",
+          "#edefed"
+        ]
+      },
+      "on-band-btn-dark": {
+        "role": "neutral",
+        "displayName": "On Band Button (dark)",
+        "theme": "dark",
+        "cssVar": "--on-band-btn",
+        "pair": "on-band-btn",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232522",
+          "#41433f",
+          "#5f615c",
+          "#82847f",
+          "#a3a5a0",
+          "#c9cbc7",
+          "#eeefec"
+        ]
+      },
+      "section-income-dark": {
+        "role": "categorical",
+        "displayName": "Income Section Dot (dark)",
+        "theme": "dark",
+        "source": "SECTIONS array in the page script (dark field)",
+        "pair": "section-income",
+        "tonalRamp": [
+          "#070d05",
+          "#1b2817",
+          "#364830",
+          "#52684b",
+          "#748b6d",
+          "#96ac90",
+          "#bfd1ba",
+          "#e8f2e5"
+        ]
+      },
+      "section-expenses-dark": {
+        "role": "categorical",
+        "displayName": "Expenses Section Dot (dark)",
+        "theme": "dark",
+        "source": "SECTIONS array in the page script (dark field)",
+        "pair": "section-expenses",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232522",
+          "#41433f",
+          "#5f615c",
+          "#82847f",
+          "#a3a5a0",
+          "#c9cbc7",
+          "#eeefec"
+        ]
+      },
+      "section-fun-dark": {
+        "role": "categorical",
+        "displayName": "Light Ochre Section Dot (dark)",
+        "theme": "dark",
+        "source": "SECTIONS array in the page script (dark field)",
+        "pair": "section-fun",
+        "tonalRamp": [
+          "#110a00",
+          "#2f2202",
+          "#543f03",
+          "#785c09",
+          "#9e7e2e",
+          "#bea15c",
+          "#dfc894",
+          "#fbedce"
+        ]
+      },
+      "section-gov-dark": {
+        "role": "categorical",
+        "displayName": "Light Slate Section Dot (dark)",
+        "theme": "dark",
+        "source": "SECTIONS array in the page script (dark field)",
+        "pair": "section-gov",
+        "tonalRamp": [
+          "#050c11",
+          "#16262f",
+          "#2f4652",
+          "#4a6573",
+          "#6c8897",
+          "#90a9b7",
+          "#baced9",
+          "#e5f1f7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The site title in the hero only. Light, tight, balanced."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "View titles (The Hustle Files, Privacy policy); article titles at up to 56px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Join-panel and promo-band headings; empty-files message at 28px."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Section group headings in the list; file-card (22px) and policy (21px) subheads share the weight."
+      },
+      "item": {
+        "displayName": "Item",
+        "purpose": "Entry names in list rows; the wordmark at 17px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The hero sentence with the live entry count, muted, max 52ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Expanded-entry detail text, policy and notes; article body at 18px / 1.75."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Counts, Last checked dates, section names in rows, notes, footer. Tabular numerals."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons and view tabs; 14px in the header."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Section chips; sub-filter chips at 14px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sage field labels in an expanded entry; column heads at 12px muted. Sentence case."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Category tags; the referral badge at 12.5px / 600."
+      }
+    },
+    "themes": {
+      "mechanism": "CSS custom properties on :root; dark set applies under prefers-color-scheme: dark unless data-theme=\"light\", or when :root[data-theme=\"dark\"]. Choice persists in localStorage. Section dot colours switch in script (SECTIONS[].color / .dark).",
+      "lightThemeColor": "#f3f5f0",
+      "darkThemeColor": "#0c0e0c"
+    },
+    "fonts": [
+      {
+        "family": "Hanken Grotesk",
+        "weights": "300 700 (variable)",
+        "style": "normal",
+        "source": "self-hosted inline WOFF2 data URI in @font-face",
+        "display": "swap",
+        "fallback": "\"Helvetica Neue\", Arial, system-ui, sans-serif",
+        "cssVar": "--ff"
+      }
+    ],
+    "shadows": [
+      {
+        "name": "tab-lift",
+        "value": "0 1px 2px rgba(17,20,18,.08), 0 2px 8px rgba(17,20,18,.05)",
+        "purpose": "Only under the active view tab; the single resting shadow in the system."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px var(--sel)",
+        "purpose": "Around the search field and email field on focus, with a sage border; no outline."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--focus); outline-offset: 3px",
+      "notes": "Follows the pill on controls; 8px radius on bare links; inset (-2px offset, square) on list rows."
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "The one easing curve for every transition and the expand animation (--ease)."
+      },
+      {
+        "name": "duration-state",
+        "value": "200ms",
+        "purpose": "Colour, background, border and press-scale transitions on buttons, chips, tabs, fields."
+      },
+      {
+        "name": "duration-row-hover",
+        "value": "150ms",
+        "purpose": "Background change on list-row hover."
+      },
+      {
+        "name": "duration-chevron",
+        "value": "300ms",
+        "purpose": "Chevron rotation when a row opens or closes."
+      },
+      {
+        "name": "expand",
+        "value": "Web Animations height/padding/opacity 0 to scrollHeight: 320ms open, 240ms close, cubic-bezier(.16,1,.3,1); reverses from current state",
+        "purpose": "The only entrance animation: an opening entry detail fades, rises and unclips top to bottom."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(.98)",
+        "purpose": "Button :active."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }",
+        "purpose": "All motion off; scroll-to-join jumps instead of smooth-scrolling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "max-width: 760px",
+        "purpose": "List rows reflow (name + chevron, wrapping meta line), column heads hidden, tighter hero, row and panel padding, short header label."
+      },
+      {
+        "name": "join-stack",
+        "value": "max-width: 860px",
+        "purpose": "Join panel stacks to one column; divider moves to the top."
+      },
+      {
+        "name": "coarse-pointer",
+        "value": "pointer: coarse",
+        "purpose": "Buttons, sub-filter chips, sort select and text-link actions to min 44px; icon button 44px square."
+      }
+    ],
+    "layout": {
+      "containerMax": "1120px",
+      "gutter": "max(20px, safe-area inset)",
+      "headerHeight": "64px",
+      "listGridDesktop": "minmax(0,1fr) 150px 210px 104px 116px 20px; gap 16px",
+      "measures": {
+        "lede": "52ch",
+        "detail": "76ch",
+        "article": "68ch",
+        "policy": "70ch",
+        "notes": "80ch"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a view: entry sign-up links, Subscribe, Download. Studio Black in light, Pale Sage in dark.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Sign up with Sharesies</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);border:1px solid var(--primary,#111412);background:var(--primary,#111412);color:var(--on-primary,#fff)} .ds-btn:hover{background:var(--hover-bg,#4a6650);border-color:var(--hover-bg,#4a6650);color:var(--hover-ink,#fff)} .ds-btn:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px} .ds-btn:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary action beside a primary, and the header tracker link. Hairline pill, fills tint on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Share your idea</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);border:1px solid var(--line-2,#c9d2c4);background:transparent;color:var(--ink,#111412)} .ds-btn-ghost:hover{background:var(--tint,#e8ede4);border-color:var(--sage,#4a6650)} .ds-btn-ghost:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px} .ds-btn-ghost:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Sticky 64px bar on the ground colour: leaf wordmark, ghost tracker pill, ghost theme icon pill.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"7\" fill=\"var(--ink,#111412)\"/><path d=\"M6.5 17.5C6.5 11.4 11.4 6.5 17.5 6.5C17.5 12.6 12.6 17.5 6.5 17.5Z\" fill=\"var(--sage-soft,#a9c2a2)\"/></svg>The Kiwi Hustler</a><a class=\"ds-bar-btn\" href=\"#\">Get the free tracker</a><button class=\"ds-bar-btn ds-bar-icon\" type=\"button\" aria-label=\"Switch colour theme\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/></svg></button></header>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:10px;height:64px;padding:0 20px;background:var(--bg,#f3f5f0);border-bottom:1px solid var(--line,#dce2d8)} .ds-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap;font:600 17px/1 var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);letter-spacing:-.01em;color:var(--ink,#111412);text-decoration:none} .ds-brand svg{width:22px;height:22px;flex:none} .ds-brand:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px;border-radius:8px} .ds-bar-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2,#c9d2c4);background:transparent;color:var(--ink,#111412);font:600 14px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1)} .ds-bar-btn:hover{background:var(--tint,#e8ede4);border-color:var(--sage,#4a6650)} .ds-bar-btn:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px} .ds-bar-icon{width:40px;padding:0}"
+    },
+    {
+      "name": "View Tabs",
+      "kind": "nav",
+      "refersTo": "view-tabs",
+      "description": "Segmented pill switch between The Index and The Hustle Files; the current tab is a lifted white pill.",
+      "html": "<nav class=\"ds-views\" aria-label=\"Choose a view\"><a class=\"ds-view\" href=\"#\" aria-current=\"page\">The Index</a><a class=\"ds-view\" href=\"#\">The Hustle Files</a></nav>",
+      "css": ".ds-views{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--tint,#e8ede4)} .ds-view{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font:600 15px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);text-decoration:none;color:var(--muted,#5b655c);transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1)} .ds-view:hover{color:var(--ink,#111412)} .ds-view[aria-current=\"page\"]{background:var(--surface,#fff);color:var(--ink,#111412);box-shadow:0 1px 2px rgba(17,20,18,.08),0 2px 8px rgba(17,20,18,.05)} .ds-view:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Wide 58px pill search with an inset magnifier; focus turns the border sage with a 4px selection-mist halo.",
+      "html": "<label class=\"ds-search\"><span class=\"ds-sr\">Search the index</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"Search ideas, savings, deals\" autocomplete=\"off\"></label>",
+      "css": ".ds-search{display:block;position:relative;max-width:680px} .ds-search input{width:100%;box-sizing:border-box;height:58px;padding:0 20px 0 54px;border-radius:999px;border:1px solid var(--line-2,#c9d2c4);background:var(--surface,#fff);color:var(--ink,#111412);font:400 17px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);transition:border-color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1)} .ds-search input:focus{outline:none;border-color:var(--sage,#4a6650);box-shadow:0 0 0 4px var(--sel,#cddbc6)} .ds-search input::placeholder{color:var(--muted,#5b655c)} .ds-search svg{position:absolute;left:20px;top:50%;margin-top:-10px;width:20px;height:20px;color:var(--muted,#5b655c)} .ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
+    },
+    {
+      "name": "Section Chips",
+      "kind": "chip",
+      "refersTo": "chip-section",
+      "description": "White hairline pills with a section dot and a count; the selected chip takes the primary fill.",
+      "html": "<nav class=\"ds-chips\" aria-label=\"Sections\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">All <small>149</small></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--c:#4a6650\"></span>Income <small>55</small></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--c:#111412\"></span>Expenses <small>50</small></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--c:#a98236\"></span>Fun for Less <small>23</small></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--c:#55778a\"></span>Government money <small>21</small></button></nav>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px} .ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2,#c9d2c4);background:var(--surface,#fff);color:var(--ink,#111412);font:500 15px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1)} .ds-chip:hover{border-color:var(--sage,#4a6650)} .ds-chip[aria-pressed=\"true\"]{background:var(--primary,#111412);border-color:var(--primary,#111412);color:var(--on-primary,#fff)} .ds-chip:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px} .ds-dot{width:8px;height:8px;border-radius:50%;background:var(--c,#4a6650);flex:none} .ds-chip small{font-size:13px;font-weight:500;color:var(--muted,#5b655c);font-variant-numeric:tabular-nums} .ds-chip[aria-pressed=\"true\"] small{color:inherit;opacity:.7}"
+    },
+    {
+      "name": "Sub-filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Borderless tint pills for categories and, under Income, difficulty; the selected one fills Working Sage.",
+      "html": "<div class=\"ds-sub\"><button class=\"ds-subchip\" type=\"button\" aria-pressed=\"true\">Investing &amp; interest</button><button class=\"ds-subchip\" type=\"button\" aria-pressed=\"false\">Rewards &amp; points</button><button class=\"ds-subchip\" type=\"button\" aria-pressed=\"false\">Surveys &amp; testing</button><div class=\"ds-diffline\"><span class=\"ds-sublabel\">Difficulty</span><button class=\"ds-subchip\" type=\"button\" aria-pressed=\"false\">Easy</button><button class=\"ds-subchip\" type=\"button\" aria-pressed=\"false\">Medium</button><button class=\"ds-subchip\" type=\"button\" aria-pressed=\"false\">Hard</button></div></div>",
+      "css": ".ds-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px} .ds-diffline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin-top:8px} .ds-subchip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:var(--tint,#e8ede4);color:var(--ink,#111412);font:500 14px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1)} .ds-subchip:hover{background:var(--tint-2,#dfe6da)} .ds-subchip[aria-pressed=\"true\"]{background:var(--sage,#4a6650);color:var(--on-sage,#fff)} .ds-subchip:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px} .ds-sublabel{margin-right:6px;font:600 12px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);letter-spacing:.01em;color:var(--muted,#5b655c)}"
+    },
+    {
+      "name": "Index List",
+      "kind": "custom",
+      "refersTo": "list",
+      "description": "The product: one hairline container with a section group heading, collapsed rows and an expanded entry with sage field labels, the clay referral disclosure and a primary link.",
+      "html": "<div class=\"ds-list\"><div class=\"ds-group\"><h2><i style=\"--c:#4a6650\"></i>Income</h2><span>55</span></div><article class=\"ds-row\"><button class=\"ds-head\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-name\">Sharesies – share investing</span><span class=\"ds-meta\"><span class=\"ds-sec\"><i style=\"--c:#4a6650\"></i>Income</span><span class=\"ds-cat\">Investing &amp; interest</span><span class=\"ds-lvl\" data-l=\"2\"><span aria-hidden=\"true\"><i></i><i></i><i></i></span>Medium</span><span class=\"ds-ref\">Referral link</span></span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button><div class=\"ds-detail\"><div><h3>What it is</h3><p>An NZ investing app for buying shares, ETFs and managed funds, starting from small amounts. Earn money from share price growth and dividends – values can go down as well as up.</p></div><div class=\"ds-disc\"><h3>Referral disclosure</h3><p>We both earn $5 when you join and deposit $5 or more.</p></div><div class=\"ds-foot\"><a class=\"ds-rowbtn\" href=\"#\" rel=\"noopener noreferrer nofollow sponsored\">Sign up with Sharesies</a><span class=\"ds-when\">Last checked 21 Nov 2026</span></div></div></article><article class=\"ds-row\"><button class=\"ds-head\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-name\">Kernel – fund investing</span><span class=\"ds-meta\"><span class=\"ds-sec\"><i style=\"--c:#4a6650\"></i>Income</span><span class=\"ds-cat\">Investing &amp; interest</span><span class=\"ds-lvl\" data-l=\"2\"><span aria-hidden=\"true\"><i></i><i></i><i></i></span>Medium</span></span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></article></div>",
+      "css": ".ds-list{border:1px solid var(--line,#dce2d8);border-radius:16px;background:var(--surface,#fff);overflow:hidden;color:var(--ink,#111412);font-family:var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif)} .ds-group{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 22px 10px} .ds-group h2{display:flex;align-items:center;gap:10px;margin:0;font:500 19px/1.2 var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);letter-spacing:-.015em} .ds-group h2 i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none} .ds-group span{color:var(--muted,#5b655c);font-size:14px;font-variant-numeric:tabular-nums} .ds-group+.ds-row,.ds-row+.ds-row{border-top:1px solid var(--line,#dce2d8)} .ds-head{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px 12px;align-items:center;width:100%;padding:18px 22px;background:none;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:background .15s cubic-bezier(.16,1,.3,1)} .ds-head:hover{background:var(--bg,#f3f5f0)} .ds-head[aria-expanded=\"true\"]{background:var(--tint,#e8ede4)} .ds-head:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:-2px} .ds-name{font:600 16.5px/1.35 var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);letter-spacing:-.005em} .ds-meta{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px} .ds-chev{grid-column:2;grid-row:1;width:18px;height:18px;color:var(--muted,#5b655c);transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-head[aria-expanded=\"true\"] .ds-chev{transform:rotate(180deg);color:var(--ink,#111412)} .ds-sec{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted,#5b655c)} .ds-sec i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none} .ds-cat{font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--tint,#e8ede4);color:var(--ink,#111412)} .ds-head[aria-expanded=\"true\"] .ds-cat{background:var(--surface,#fff)} .ds-lvl{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);color:var(--ink,#111412)} .ds-lvl>span{display:inline-flex;align-items:flex-end;gap:2px;height:14px} .ds-lvl i{width:4px;border-radius:1px;background:var(--lvl-off,#879284)} .ds-lvl i:nth-child(1){height:6px} .ds-lvl i:nth-child(2){height:10px} .ds-lvl i:nth-child(3){height:14px} .ds-lvl[data-l=\"1\"] i:nth-child(-n+1),.ds-lvl[data-l=\"2\"] i:nth-child(-n+2),.ds-lvl[data-l=\"3\"] i{background:var(--ink,#111412)} .ds-ref{white-space:nowrap;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--clay-tint,#f8e9e1);color:var(--clay,#a4462a);border:1px solid var(--clay-line,#efcfbf)} .ds-detail{display:grid;gap:18px;padding:6px 22px 26px;background:var(--tint,#e8ede4);animation:ds-open .34s cubic-bezier(.16,1,.3,1)} .ds-detail>*{max-width:76ch} @keyframes ds-open{from{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}} .ds-detail h3{margin:0 0 4px;font:600 13px/1.3 var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);color:var(--sage,#4a6650)} .ds-detail p{margin:0;font-size:16px;line-height:1.6} .ds-disc{background:var(--clay-tint,#f8e9e1);border:1px solid var(--clay-line,#efcfbf);padding:12px 16px;border-radius:12px} .ds-disc h3{color:var(--clay,#a4462a)} .ds-foot{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding-top:2px} .ds-rowbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);border:1px solid var(--primary,#111412);background:var(--primary,#111412);color:var(--on-primary,#fff)} .ds-rowbtn:hover{background:var(--hover-bg,#4a6650);border-color:var(--hover-bg,#4a6650);color:var(--hover-ink,#fff)} .ds-rowbtn:focus-visible{outline:2px solid var(--focus,#4a6650);outline-offset:3px} .ds-when{color:var(--muted,#5b655c);font-size:14px;font-variant-numeric:tabular-nums} @media (prefers-reduced-motion:reduce){.ds-detail{animation:none}.ds-head,.ds-chev,.ds-rowbtn{transition:none}}"
+    },
+    {
+      "name": "Difficulty Level",
+      "kind": "custom",
+      "refersTo": "level-bar-on",
+      "description": "The signature: three rising 4px bars lit in ink beside the word, never a traffic-light pill.",
+      "html": "<div class=\"ds-levels\"><span class=\"ds-lvl\" data-l=\"1\"><span aria-hidden=\"true\"><i></i><i></i><i></i></span>Easy</span><span class=\"ds-lvl\" data-l=\"2\"><span aria-hidden=\"true\"><i></i><i></i><i></i></span>Medium</span><span class=\"ds-lvl\" data-l=\"3\"><span aria-hidden=\"true\"><i></i><i></i><i></i></span>Hard</span></div>",
+      "css": ".ds-levels{display:flex;flex-wrap:wrap;gap:24px} .ds-lvl{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);color:var(--ink,#111412)} .ds-lvl>span{display:inline-flex;align-items:flex-end;gap:2px;height:14px} .ds-lvl i{width:4px;border-radius:1px;background:var(--lvl-off,#879284)} .ds-lvl i:nth-child(1){height:6px} .ds-lvl i:nth-child(2){height:10px} .ds-lvl i:nth-child(3){height:14px} .ds-lvl[data-l=\"1\"] i:nth-child(-n+1),.ds-lvl[data-l=\"2\"] i:nth-child(-n+2),.ds-lvl[data-l=\"3\"] i{background:var(--ink,#111412)}"
+    },
+    {
+      "name": "Promo Band",
+      "kind": "card",
+      "refersTo": "promo-band",
+      "description": "The one inverted block: Studio Black band with a soft-sage pill in light, pale sage band with a black pill in dark.",
+      "html": "<section class=\"ds-promo\"><div><h2>Get the free tracker</h2><p>Log your income and savings in a simple spreadsheet, with charts that update as you go. Subscribe to the newsletter and download it free.</p></div><a class=\"ds-promo-btn\" href=\"#\">Get the free tracker</a></section>",
+      "css": ".ds-promo{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;padding:36px;border-radius:20px;background:var(--band,#111412);color:var(--on-band,#fff);font-family:var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif)} .ds-promo div{max-width:58ch} .ds-promo h2{margin:0 0 6px;font:400 clamp(24px,2.8vw,30px)/1.15 var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);letter-spacing:-.02em} .ds-promo p{margin:0;line-height:1.6;color:var(--band-muted,#b9c3b7)} .ds-promo-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ff,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,system-ui,sans-serif);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);border:1px solid var(--band-btn,#a9c2a2);background:var(--band-btn,#a9c2a2);color:var(--on-band-btn,#111412)} .ds-promo-btn:hover{background:var(--on-band,#fff);border-color:var(--on-band,#fff);color:var(--band,#111412)} .ds-promo-btn:focus-visible{outline:2px solid var(--on-band,#fff);outline-offset:3px} .ds-promo-btn:active{transform:scale(.98)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio-Quiet Index",
+    "overview": "The Kiwi Hustler is the standard search-filter-list product, made with the unhurried precision of a good pilates studio's website. A sage-misted off-white ground, white surfaces, near-black ink and one working green. One grotesque family carries the whole page: large and light where it introduces, medium and exact where you operate. Nothing competes with the list. The header is a quiet bar, the hero is a light display title and a one-sentence lede with the live count, and within the first phone scroll the visitor is searching, tapping a section and opening an entry.\n\nDensity is moderate. Rows are generous (18px block padding, a hairline between each) and the page breathes in long vertical gaps (56px above the hero, 72px above the promo band). Depth comes from hairlines and three tonal steps, not shadows. Every control is a pill. Colour is rationed by job: black is for acting, sage is for state and structure, clay marks referral links and nothing else, and four small section dots are the only other hues. The direction explicitly refuses the busy, badge-heavy deal-site look, and this build replaced an older purple identity; neither returns.\n\nThe signature move is difficulty drawn as three calm rising level bars beside the word, instead of traffic-light pills.",
+    "keyCharacteristics": [
+      "Sage-tinted off-white ground, white surfaces, near-black ink; full light and dark token sets.",
+      "One family, Hanken Grotesk (variable 300 to 700, self-hosted inline): weight 300 for display, 500 to 600 for UI.",
+      "Hairline borders and tonal steps instead of shadows.",
+      "Pill-shaped controls; 16px containers; 20px panels.",
+      "Black primary actions (pale sage in dark); clay reserved for referral marking.",
+      "Three-bar difficulty level as the reusable signature.",
+      "One entrance animation (the row expand); all motion off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Clay Is Disclosure Rule",
+        "body": "Clay appears only where a referral is marked: the Referral link badge and the Referral disclosure box. Never for warnings, errors, prices, hovers or decoration. Its rarity is what makes a referral visible at a glance.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Acts Rule",
+        "body": "The filled primary fill (Studio Black in light, Pale Sage in dark) means \"do this\" or \"this is chosen\". Sage never becomes the resting fill of a primary action in light theme; it is the working colour, not the action colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dot-Sized Section Rule",
+        "body": "Section colours appear only as 8 to 9px dots beside a section name, in chips, rows and group headings. They never fill a chip, tint a row or colour text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Introduces, Medium Operates Rule",
+        "body": "Weight 300 is only for display and headline sizes (34px and up). Anything you read in passing or act on is 400 to 600. A light weight below 34px is a bug.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Hanken Grotesk is the only face. No second display face, no mono, no icon font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Separation is a 1px line or a tonal step. Cards, the list, panels and the promo band carry no shadow; the tab lift is the only resting shadow in the system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-For-Controls Rule",
+        "body": "If it can be pressed or typed into, it is a pill. If it holds content, it is a 16px or 20px rounded rectangle.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep clay (`clay`, `clay-tint`, `clay-line`) for referral marking only: the Referral link badge in a row and the Referral disclosure box in an expanded entry.",
+      "Do use the primary fill (Studio Black in light, Pale Sage in dark) for the main action in a view, with a ghost pill beside it for the secondary action.",
+      "Do draw difficulty with the three rising level bars plus the word.",
+      "Do separate with 1px hairlines (`line`, `line-2`) and the ground, surface and tint steps.",
+      "Do make every pressable or typeable control a pill, at least 44px tall on touch screens.",
+      "Do give every new colour a `-dark` partner and check both themes before shipping.",
+      "Do set display and headline text in Hanken Grotesk 300 with negative tracking, and everything operable at 500 to 600.",
+      "Do keep the row expand as the only entrance animation, on the system ease, and honour reduced motion."
+    ],
+    "donts": [
+      "Don't use clay for warnings, errors, prices, hovers or decoration.",
+      "Don't make sage the resting fill of a primary action in light theme; black is the action colour.",
+      "Don't use coloured side stripes on cards, rows, notices or callouts; a notice is a full hairline box on a tint, like the Referral disclosure.",
+      "Don't add eyebrows or kickers (small uppercase tracked labels above headings); headings stand alone and all labels are sentence case.",
+      "Don't use traffic-light (green, amber, red) pills for difficulty or status.",
+      "Don't add badges beyond the category tag and the Referral link badge; the busy, badge-heavy deal-site look is the anti-reference.",
+      "Don't fill chips, tint rows or colour text with section colours; they stay as dots.",
+      "Don't introduce hues beyond ink, sage, referral clay and the four section colours; the old purple look does not return.",
+      "Don't add shadows to cards, the list, panels or the promo band.",
+      "Don't use a second typeface, or weight 300 below 34px."
+    ]
+  }
+}
