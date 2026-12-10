@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>The Hustle Files | The Kiwi Hustler</title>
+  <link>https://kiwihustler.com/</link>
+  <atom:link href="https://kiwihustler.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Guides, how-tos and real-world experiments on earning more, spending less and claiming what you’re owed in New Zealand.</description>
+  <language>en-nz</language>
+  <item>
+    <title>Hello, World</title>
+    <link>https://kiwihustler.com/hustle-files/hello-world/</link>
+    <guid>https://kiwihustler.com/hustle-files/hello-world/</guid>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +1300</pubDate>
+    <description>One income, a new baby on the budget and a bank balance sitting on E. Why I started The Kiwi Hustler, my biggest win and my biggest flop so far.</description>
+  </item>
+</channel>
+</rss>

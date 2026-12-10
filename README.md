@@ -4,7 +4,10 @@ The website at https://kiwihustler.com/: a Kiwi guide to side hustles, everyday 
 
 ## What's here
 
-- `public/index.html` is the whole website, in one file. The index entries are in the `DATA` list inside it.
+- `public/index.html` is the home page and index. The index entries are in the `DATA` list inside it; Hustle Files posts are listed in its `ARTICLES` list.
+- `public/site.css` holds the styles shared by every page.
+- `public/hustle-files/<slug>/index.html` is one page per Hustle Files post, so Google can find each post. For a new post, copy `hello-world`, add it to `ARTICLES` (with `href`), `sitemap.xml` and `feed.xml`.
+- `public/sitemap.xml`, `public/robots.txt` and `public/feed.xml` help search engines and feed readers find the site.
 - `public/og-image.png` is the picture shown when the link is shared on Facebook and other apps.
 - `netlify.toml` tells Netlify to publish the `public` folder.
 - `PRODUCT.md`, `DESIGN.md` and `.impeccable/` record who the site is for and how it is designed, for the Impeccable design skill. They are not part of the website.
