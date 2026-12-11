@@ -40,7 +40,6 @@
  </div>
  <h1 class="logo"><a href="#index"><span class="sr">The Kiwi Hustler</span><span class="logo-art" aria-hidden="true"><i class="ink"></i><i class="leaf"></i></span></a></h1>
  <div class="lede" id="lede"><p class="hook">There’s money hiding in our everyday lives. Let’s go find it.</p><p>This is your treasure map to earning more, spending less and claiming what you’re owed in New Zealand. Come on in and start digging.</p></div>
- <a class="latest" id="latest" href="/hustle-files/hello-world/"><span class="latest-tag">Latest post</span><span id="latestTitle">Hello, World</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </header>
 <main id="top" class="wrap">
  <section class="hero">
@@ -281,7 +280,6 @@ function route(){const h=location.hash;
 function renderArticle(a){const m=$("postMeta");m.textContent="";if(a.tag)m.append(el("span","cat",a.tag));if(a.date)m.append(el("span",null,fmtDate(a.date)));
  $("postTitle").textContent=a.title;const b=$("postBody");b.textContent="";a.body.forEach(x=>{const p=el("p");rich(p,x);b.append(p)})}
 function toJoin(ev){ev.preventDefault();$("join").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});setTimeout(()=>$("nlEmail").focus({preventScroll:true}),450)}
-function renderLatest(){const a=ARTICLES.slice().sort((x,y)=>(y.date||"").localeCompare(x.date||""))[0],l=$("latest");if(!a){l.hidden=true;return}l.href=a.href||(a.slug?"#file-"+a.slug:a.url);$("latestTitle").textContent=a.title}
 function renderFiles(){const box=$("articles");box.textContent="";
  const list=ARTICLES.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
  if(!list.length){const e=el("div","empty-files");e.append(el("b",null,"The first files are being written"),el("span",null,"Subscribe and you’ll be first to read them, and you get the free income tracker too."));
@@ -323,7 +321,7 @@ function renderFiles(){const box=$("articles");box.textContent="";
  if(!ARTICLES.length){const t=$("tabFiles");t.append(el("span","soon","Soon"));t.setAttribute("aria-label","The Hustle Files, coming soon")}
  if("IntersectionObserver"in window)new IntersectionObserver(([e])=>$("finder").classList.toggle("stuck",!e.isIntersecting&&e.boundingClientRect.top<0)).observe($("sentinel"));
  document.addEventListener("click",e=>{const a=e.target.closest('a[href="#index"]');if(a&&(location.hash==="#index"||location.hash==="")){e.preventDefault();if(location.hash!=="#index")history.pushState(null,"","#index");route()}});
- $("postJoin").onclick=toJoin;renderFiles();renderLatest();route();addEventListener("hashchange",route);
+ $("postJoin").onclick=toJoin;renderFiles();route();addEventListener("hashchange",route);
  render()})();
 </script>
 </body>
