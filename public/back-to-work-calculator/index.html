@@ -184,6 +184,16 @@ details.more:last-of-type{border-bottom:1px solid var(--line)}
     <div class="field"><label for="oth">Other work costs, a week</label><span class="money"><input id="oth" inputmode="decimal" autocomplete="off"></span></div>
    </div>
    <hr class="rule">
+   <h2>Work benefits</h2>
+   <p>Add what your job pays for that you’d pay for yourself if you stayed home.</p>
+   <div class="in">
+    <div class="pair">
+     <div class="field"><label for="health">Health insurance, a year</label><span class="money"><input id="health" inputmode="decimal" autocomplete="off"></span></div>
+     <div class="field"><label for="life">Life insurance, a year</label><span class="money"><input id="life" inputmode="decimal" autocomplete="off"></span></div>
+    </div>
+    <div class="field"><label for="perk">Other benefits, a year</label><span class="money"><input id="perk" inputmode="decimal" autocomplete="off"></span><p class="hint">Such as income protection, a phone or a car park. Put bonuses in your pay instead.</p></div>
+   </div>
+   <hr class="rule">
    <h2>Your household</h2>
    <div class="in">
     <fieldset class="set"><legend>Who’s at home?</legend><div class="seg" id="par"><button type="button" data-v="1">Me and a partner</button><button type="button" data-v="0">Just me</button></div></fieldset>
@@ -237,12 +247,14 @@ details.more:last-of-type{border-bottom:1px solid var(--line)}
    <li>Working for Families is the family tax credit and the in-work tax credit. Together they drop by 27.5 cents for every dollar your household earns over $44,900 a year.</li>
    <li>Best Start is up to $4,041 a year for each child under 3. It drops by 21 cents for every dollar over $79,000.</li>
    <li>Childcare Subsidy and OSCAR Subsidy are paid by the hour, and depend on your household’s weekly income and how many children you have.</li>
+   <li>Work benefits count at the full amount you enter, however many days you work. Check with your employer, as some offer less if you’re part-time.</li>
    <li>Side hustle income is taxed like other income and counts towards Working for Families. It’s only included if you stay home.</li>
    <li>Getting to work is only counted for the days you travel in. When you compare fewer work days than that, it counts every work day.</li>
    <li>FamilyBoost is 40% of what you pay for early childhood education after any subsidy, up to $1,560 every three months. The most you can get drops by 7 cents for every dollar your household earns over $35,000 in those three months.</li>
   </ul><h3>What it leaves out</h3><ul>
    <li>If your baby was born before 1 April 2026, Best Start isn’t reduced until their first birthday, so you may lose less than this shows until then.</li>
    <li>School holiday care, shared care, child support, and other help such as the Accommodation Supplement and the minimum family tax credit.</li>
+   <li>Tax on work benefits. If your employer pays for an insurance policy in your own name, the premium is taxed as part of your pay, so it’s worth a bit less to you.</li>
    <li>Your employer’s KiwiSaver money is taxed before it reaches your account, and some employers count it as part of your salary.</li>
    <li>The extra ACC levies self-employed people pay, and childcare you’d use while doing a side hustle. If you get a benefit, side hustle income can reduce it.</li>
    <li>Pay rises, sick days and everything money can’t measure.</li>
@@ -278,7 +290,7 @@ const R={
  subsidy:[6.72,5.36,3.75,2.09,0],bands:[[1131,2060,2232,2404],[1301,2370,2557,2748],[1457,2644,2868,3091]],
  boost:{share:.4,max:1560,from:35000,by:.07,end:57286}
 };
-const EXAMPLE={days:3,mode:"y",sal:65000,rate:31.25,hrs:8,ks:3.5,sl:0,trav:15,tdays:0,oth:0,par:1,ppay:80000,side:0,ben:0,boost:1,kids:[{a:"u3",fee:85,h:9}]};
+const EXAMPLE={days:3,mode:"y",sal:65000,rate:31.25,hrs:8,ks:3.5,sl:0,trav:15,tdays:0,oth:0,health:0,life:0,perk:0,par:1,ppay:80000,side:0,ben:0,boost:1,kids:[{a:"u3",fee:85,h:9}]};
 const AGES={u3:"Under 3",ece:"3 to 5, not at school yet",sch:"5 to 13, at school",old:"14 to 18"};
 
 /* the sums */
@@ -306,8 +318,8 @@ function home(s,g,d,x=1){
  return{tax:tax/52,wff:wff/52,best:best/52,price,sub,fb}}
 function work(s,d,x=1){
  const g=earn(s,d),h=s.side*52,a=home(s,h,0),b=home(s,g,d,x),pay=g/52,loan=v=>s.sl?Math.max(0,v-R.loanFrom)*R.loan/52:0;
- const w={a,b,pay,hours:s.hrs*d,side:s.side-paye(h)/52,tax:b.tax-a.tax+paye(h)/52,ks:pay*s.ks/100,boss:s.ks?pay*Math.min(R.employer,s.ks)/100:0,loan:loan(g)-loan(h),ben:s.par?0:s.ben,wff:b.wff+b.best-a.wff-a.best,care:b.price-b.sub-b.fb,costs:s.trav*trips(s,d)+s.oth};
- w.keep=w.pay-w.side-w.tax-w.ks-w.loan-w.ben+w.wff-w.care-w.costs;
+ const w={a,b,pay,hours:s.hrs*d,side:s.side-paye(h)/52,tax:b.tax-a.tax+paye(h)/52,ks:pay*s.ks/100,boss:s.ks?pay*Math.min(R.employer,s.ks)/100:0,loan:loan(g)-loan(h),ben:s.par?0:s.ben,wff:b.wff+b.best-a.wff-a.best,care:b.price-b.sub-b.fb,costs:s.trav*trips(s,d)+s.oth,perks:(s.health+s.life+s.perk)/52};
+ w.keep=w.pay+w.perks-w.side-w.tax-w.ks-w.loan-w.ben+w.wff-w.care-w.costs;
  return w}
 /* the childcare price, before help, that would leave you no better or worse off */
 function evenPrice(s,d){
@@ -323,13 +335,13 @@ let S=copy(EXAMPLE);if(!current)S.boost=0;
 const usd=v=>{const r=Math.round(v);return(r<0?"−$":"$")+Math.abs(r).toLocaleString("en-NZ")},raw=v=>v.toLocaleString("en-NZ",{minimumFractionDigits:Math.abs(v-Math.round(v))>.004?2:0,maximumFractionDigits:2});
 const plain=v=>String(Math.round(v*100)/100);
 const num=(v,max)=>Math.min(max,Math.max(0,parseFloat(String(v).replace(/[^\d.]/g,""))||0));
-const LIMIT={pay:5e6,hrs:16,trav:1000,oth:5000,ppay:5e6,side:20000,ben:5000,fee:1000,h:16};
+const LIMIT={pay:5e6,hrs:16,trav:1000,oth:5000,health:1e5,life:1e5,perk:1e5,ppay:5e6,side:20000,ben:5000,fee:1000,h:16};
 const press=(id,v)=>{for(const b of $(id).children)b.setAttribute("aria-pressed",b.dataset.v===String(v))};
 function form(){
  press("days",S.days);press("mode",S.mode);press("par",S.par);
  const y=S.mode==="y";
  $("payLab").textContent=y?"Full-time salary":"Pay an hour";$("pay").value=raw(y?S.sal:S.rate);
- $("hrs").value=plain(S.hrs);$("ks").value=S.ks;$("sl").value=S.sl;$("trav").value=raw(S.trav);$("tdays").value=S.tdays;$("oth").value=raw(S.oth);$("ppay").value=raw(S.ppay);$("side").value=raw(S.side);$("ben").value=raw(S.ben);$("boost").checked=!!S.boost;
+ $("hrs").value=plain(S.hrs);$("ks").value=S.ks;$("sl").value=S.sl;$("trav").value=raw(S.trav);$("tdays").value=S.tdays;$("oth").value=raw(S.oth);for(const x of["health","life","perk"])$(x).value=raw(S[x]);$("ppay").value=raw(S.ppay);$("side").value=raw(S.side);$("ben").value=raw(S.ben);$("boost").checked=!!S.boost;
  $("ppayBox").hidden=!S.par;$("benBox").hidden=!!S.par;
  const many=S.kids.length>1;
  $("kids").innerHTML=S.kids.map((k,i)=>`<div class="part">${many?`<div class="part-top"><b>Child ${i+1}</b><button class="link" type="button" data-del="${i}" aria-label="Remove child ${i+1}">Remove</button></div>`:""}<div class="field"><label for="age${i}">Age</label><select id="age${i}" data-k="${i}.a">${Object.entries(AGES).map(([v,t])=>`<option value="${v}"${v===k.a?" selected":""}>${t}</option>`).join("")}</select></div>${k.a==="old"?"":`<div class="pair"><div class="field"><label for="fee${i}">${k.a==="sch"?"After-school care, a day":"Childcare, a day"}</label><span class="money"><input id="fee${i}" data-k="${i}.fee" value="${k.fee?raw(k.fee):""}" placeholder="0" inputmode="decimal" autocomplete="off"></span></div><div class="field"><label for="h${i}">Hours in care, a day</label><input id="h${i}" data-k="${i}.h" value="${k.h?plain(k.h):""}" inputmode="decimal" autocomplete="off"></div></div>`}<p class="hint">${k.a==="ece"?"Use the price after 20 Hours ECE. Up to 6 hours a day and 20 hours a week are free.":k.a==="sch"?"Subsidies only cover approved OSCAR programmes.":k.a==="u3"?"FamilyBoost and the subsidy only cover licensed early childhood education.":""}</p></div>`).join("");
@@ -343,8 +355,8 @@ function out(){
  $("payHint").textContent=S.mode==="y"?(ok&&S.days<5?`For five days a week. ${p} would be ${usd(w.pay*52)} a year, before tax.`:"The salary for five days a week, before tax."):(ok?`That’s ${usd(w.pay)} a week for ${p}, before tax.`:"Before tax.");
  let k,a,b;
  if(!ok){k="Your result";a="Add your pay";b="Put in what you’d earn to see what you’d keep."}
- else if(keep>0){k="You’d be better off working by";a=usd(keep)+" a week";b=`That’s what’s left of your ${usd(w.pay)} a week in pay for ${p}${S.side?", after giving up your side hustle":""}.`+(w.hours?` It works out at $${(w.keep/w.hours).toFixed(2)} for each hour you’re paid.`:"")}
- else if(keep<0){k="You’d be better off staying home by";a=usd(-keep)+" a week";b=`Your ${usd(w.pay)} a week in pay for ${p} wouldn’t cover ${S.side?"your costs and the side hustle money you’d give up":"the tax, childcare and other costs"}.`}
+ else if(keep>0){k="You’d be better off working by";a=usd(keep)+" a week";b=`That’s what’s left of your ${usd(w.pay)} a week in pay for ${p}${S.side?", after giving up your side hustle":""}.${w.perks>=.5?` It includes work benefits worth ${usd(w.perks)} a week.`:""}`+(w.hours?` It works out at $${(w.keep/w.hours).toFixed(2)} for each hour you’re paid.`:"")}
+ else if(keep<0){k="You’d be better off staying home by";a=usd(-keep)+" a week";b=`${w.perks>=.5?"Even with your work benefits, your":"Your"} ${usd(w.pay)} a week in pay for ${p} wouldn’t cover ${S.side?"your costs and the side hustle money you’d give up":"the tax, childcare and other costs"}.`}
  else{k="Working or staying home";a="About the same";b=`Your ${usd(w.pay)} a week in pay for ${p} would only just cover what it costs you to work.`}
  $("k").textContent=k;$("ans").textContent=a;$("say").textContent=b;
  $("dockA").textContent=ok?(keep?k+" "+a:"Working or staying home is about the same"):a;$("dockB").textContent=ok?`${p} a week. Tap to see where your pay goes.`:b;
@@ -357,7 +369,7 @@ function out(){
  $("boostBox").hidden=!current||f({...S,boost:1})===f({...S,boost:0});
  $("stale").hidden=current}
 function falls(w){
- const help=w.b.sub+w.b.fb,rows=[["Side hustle you’d give up",-w.side,n=>`${usd(S.side)}, less ${usd(Math.round(S.side)-n)} tax and ACC`],["Tax and ACC",-w.tax],["KiwiSaver",-w.ks],["Student loan",-w.loan],["Your benefit",-w.ben],[w.wff>0?"More Working for Families":"Less Working for Families",w.wff,S.kids.some(x=>x.a==="u3")?"Includes Best Start":""],["Childcare",-w.care,help>=.5?n=>`${usd(w.b.price)}, less ${usd(Math.round(w.b.price)-n)} in help`:""],[S.trav?S.oth?"Getting there and other costs":"Getting there":"Other work costs",-w.costs,S.trav?`${usd(S.trav)} a day for ${trips(S,S.days)} day${trips(S,S.days)>1?"s":""}`+(S.oth?`, plus ${usd(S.oth)}`:""):""]].filter(r=>Math.abs(r[1])>=.5);
+ const help=w.b.sub+w.b.fb,rows=[["Work benefits",w.perks,[S.health&&"health insurance",S.life&&"life insurance",S.perk&&"other benefits"].filter(Boolean).join(", ").replace(/^./,c=>c.toUpperCase()).replace(/, ([^,]*)$/," and $1")],["Side hustle you’d give up",-w.side,n=>`${usd(S.side)}, less ${usd(Math.round(S.side)-n)} tax and ACC`],["Tax and ACC",-w.tax],["KiwiSaver",-w.ks],["Student loan",-w.loan],["Your benefit",-w.ben],[w.wff>0?"More Working for Families":"Less Working for Families",w.wff,S.kids.some(x=>x.a==="u3")?"Includes Best Start":""],["Childcare",-w.care,help>=.5?n=>`${usd(w.b.price)}, less ${usd(Math.round(w.b.price)-n)} in help`:""],[S.trav?S.oth?"Getting there and other costs":"Getting there":"Other work costs",-w.costs,S.trav?`${usd(S.trav)} a day for ${trips(S,S.days)} day${trips(S,S.days)>1?"s":""}`+(S.oth?`, plus ${usd(S.oth)}`:""):""]].filter(r=>Math.abs(r[1])>=.5);
  let run=w.pay,lo=Math.min(0,w.keep),hi=w.pay;const pts=rows.map(r=>{const from=run;run+=r[1];lo=Math.min(lo,run);hi=Math.max(hi,run);return[from,run]});
  const X=v=>(v-lo)/(hi-lo)*100,bar=(f,t)=>`<span class="bar" aria-hidden="true"><i style="left:${X(Math.min(f,t))}%;width:${Math.abs(X(t)-X(f))}%"></i></span>`;
  /* whole dollars that still add up: any rounding gap goes to the row it changes least */
@@ -408,11 +420,11 @@ const HOME=/^https?:$/.test(location.protocol)?location.origin+location.pathname
 function give(btn,url){const was=btn.dataset.t??=btn.textContent;const done=()=>{btn.textContent="Link copied";clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent=was,2200)};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(done,()=>prompt("Copy this link",url));else prompt("Copy this link",url)}
 $("share").onclick=()=>{if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:"Is going back to work worth it? | The Kiwi Hustler",url:HOME}).catch(()=>{});return}give($("share"),HOME)};
-$("mine").onclick=()=>{const r=x=>Math.round(x*100)/100;give($("mine"),HOME+"#my="+[S.days,S.mode,S.sal,S.rate,S.hrs,S.ks,S.sl,S.trav,S.tdays,S.oth,S.par,S.ppay,S.side,S.ben,S.boost,...S.kids.map(k=>[k.a,r(k.fee),r(k.h)].join("_"))].map(v=>typeof v==="number"?r(v):v).join("~"))};
+$("mine").onclick=()=>{const r=x=>Math.round(x*100)/100;give($("mine"),HOME+"#my="+[S.days,S.mode,S.sal,S.rate,S.hrs,S.ks,S.sl,S.trav,S.tdays,S.oth,S.health,S.life,S.perk,S.par,S.ppay,S.side,S.ben,S.boost,...S.kids.map(k=>[k.a,r(k.fee),r(k.h)].join("_"))].map(v=>typeof v==="number"?r(v):v).join("~"))};
 function load(){const m=/^#my=(.+)$/.exec(location.hash);if(!m)return false;
- const[d,mode,sal,rate,hrs,ks,sl,trav,tdays,oth,par,ppay,side,ben,boost,...ks2]=m[1].split("~"),kids=ks2.slice(0,MAXK).map(x=>x.split("_")).filter(x=>Object.hasOwn(AGES,x[0])).map(([a,f,h])=>({a,fee:num(f,LIMIT.fee),h:num(h,LIMIT.h)}));
+ const[d,mode,sal,rate,hrs,ks,sl,trav,tdays,oth,health,life,perk,par,ppay,side,ben,boost,...ks2]=m[1].split("~"),kids=ks2.slice(0,MAXK).map(x=>x.split("_")).filter(x=>Object.hasOwn(AGES,x[0])).map(([a,f,h])=>({a,fee:num(f,LIMIT.fee),h:num(h,LIMIT.h)}));
  if(!/^[1-5]$/.test(d)||!kids.length)return false;
- S={days:+d,mode:mode==="h"?"h":"y",sal:num(sal,5e6),rate:num(rate,5e6),hrs:num(hrs,16),ks:[0,3,3.5,4,6,8,10].includes(+ks)?+ks:3.5,sl:sl==="1"?1:0,trav:num(trav,LIMIT.trav),tdays:/^[1-4]$/.test(tdays)?+tdays:0,oth:num(oth,LIMIT.oth),par:par==="0"?0:1,ppay:num(ppay,5e6),side:num(side,LIMIT.side),ben:num(ben,LIMIT.ben),boost:current&&boost!=="0"?1:0,kids};return true}
+ S={days:+d,mode:mode==="h"?"h":"y",sal:num(sal,5e6),rate:num(rate,5e6),hrs:num(hrs,16),ks:[0,3,3.5,4,6,8,10].includes(+ks)?+ks:3.5,sl:sl==="1"?1:0,trav:num(trav,LIMIT.trav),tdays:/^[1-4]$/.test(tdays)?+tdays:0,oth:num(oth,LIMIT.oth),health:num(health,LIMIT.health),life:num(life,LIMIT.life),perk:num(perk,LIMIT.perk),par:par==="0"?0:1,ppay:num(ppay,5e6),side:num(side,LIMIT.side),ben:num(ben,LIMIT.ben),boost:current&&boost!=="0"?1:0,kids};return true}
 addEventListener("hashchange",()=>{if(load())form()});
 load();form();
 const io=new IntersectionObserver(([e])=>$("dock").classList.toggle("on",!e.isIntersecting));io.observe($("ans"));
