@@ -532,3 +532,11 @@ Soft, consistent rounding with a clear split between controls and containers. Ev
 - **Search from the landing** shows results across all sections, grouped by section. "All sections" keeps the search; the logo and The Index tab reset to the landing.
 - **Capitalisation:** sentence case for headings, section names ("Fun for less") and idea titles. Brand and official names keep their own capitals (PriceSpy, ClassPass, DataAnnotation, AliExpress, Working for Families). "Brand – description" uses an en dash.
 - **All option (added later):** a full-width "All" tile sits last on the landing, below the four sections (sage grid icon, "149 ideas", "Every idea from all four sections in one list") and links to `#all`. That view shows every idea grouped under section headings. In the finder, "All" is the first chip and replaces "All sections". Returning to the landing is now done with the logo, The Index tab or Back.
+
+
+## Revision: mortgage calculator (Dec 2026)
+
+- **Page:** `/mortgage-calculator/` shares `site.css` and keeps its own layout styles in the page. It uses the same banner, view tabs, panels (20px), pills, tiles and hairlines as the rest of the site.
+- **Chart:** the plan with extra repayments is a 3px `sage` line over a 10% sage fill. The usual repayments are a 2px `lvl-off` line. Both are named in the key above the chart and repeated in the year-by-year table.
+- **Privacy:** nothing typed into the calculator is saved or sent. Figures go into a link only when the visitor presses "Copy a link with my figures".
+- **Phones:** a `band`-coloured bar at the bottom shows the answer whenever the result panel is off screen.
