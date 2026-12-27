@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mortgage payoff calculator NZ: see what a bit extra saves | The Kiwi Hustler</title>
+<meta name="description" content="A free New Zealand mortgage calculator for any bank. See when you’ll be mortgage-free, and how much time and interest an extra $10, $50 or $100 a week could save.">
+<link rel="canonical" href="https://kiwihustler.com/mortgage-calculator/">
+<meta name="theme-color" content="#d9e5d3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b261c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Kiwi Hustler">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="How soon could you be mortgage-free?">
+<meta property="og:description" content="A free NZ mortgage calculator for any bank. See how much time and interest a bit extra each week could save.">
+<meta property="og:url" content="https://kiwihustler.com/mortgage-calculator/">
+<meta property="og:image" content="https://kiwihustler.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How soon could you be mortgage-free?">
+<meta name="twitter:image" content="https://kiwihustler.com/og-image.png">
+<link rel="stylesheet" href="/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage payoff calculator","url":"https://kiwihustler.com/mortgage-calculator/","description":"See when you’ll be mortgage-free, and how much time and interest paying a bit extra could save. Works for any New Zealand bank.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-NZ","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"},"publisher":{"@type":"Organization","name":"The Kiwi Hustler","url":"https://kiwihustler.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Kiwi Hustler","item":"https://kiwihustler.com/"},{"@type":"ListItem","position":2,"name":"Mortgage payoff calculator","item":"https://kiwihustler.com/mortgage-calculator/"}]}
+</script>
+<style>
+[hidden]{display:none!important}
+.calc-head{margin:20px 0 28px;max-width:60ch}
+.calc-head h1{margin:0 0 12px;font:300 clamp(34px,5vw,52px)/1.05 var(--ff);letter-spacing:-.03em;text-wrap:balance}
+.calc-head p{margin:0;color:var(--muted);font-size:18px;line-height:1.5}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:28px;min-width:0}
+.panel h2,.block>h2{margin:0;font:400 clamp(24px,2.8vw,30px)/1.15 var(--ff);letter-spacing:-.02em;text-wrap:balance}
+.panel h2+p,.block>h2+p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.result{position:sticky;top:16px}
+.in{display:grid;gap:18px;margin-top:20px}
+.in .field{margin:0;max-width:none;min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.money,.pct{position:relative;display:block}
+.money::before,.pct::after{position:absolute;top:0;line-height:50px;color:var(--muted);pointer-events:none}
+.money::before{content:"$";left:18px}.pct::after{content:"%";right:18px}
+.field .money input{padding-left:32px}.field .pct input{padding-right:36px}
+.field select{width:100%;min-height:50px;font-size:16px;font-weight:400;padding-left:18px;background-color:var(--bg)}
+.set{margin:0;padding:0;border:0;min-width:0}
+.set legend{padding:0;margin-bottom:8px;font-weight:600;font-size:14px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--tint)}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(17,20,18,.08),0 2px 8px rgba(17,20,18,.05),inset 0 0 0 1px var(--line)}
+.part{display:grid;gap:14px}
+.part+.part{padding-top:18px;border-top:1px solid var(--line)}
+.part-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.part-top b{font-weight:600}
+.hint{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.hint:empty{display:none}
+.hint.warn{color:var(--ink);font-weight:500}
+.rule{height:1px;margin:28px 0;border:0;background:var(--line)}
+input[type=range]{width:100%;height:44px;margin:0}
+.result .when-free{margin:4px 0 0;font:300 clamp(40px,6vw,64px)/1 var(--ff);letter-spacing:-.035em;text-wrap:balance}
+.result .k{margin:0;font-weight:600;font-size:15px}
+.result .saved{margin:14px 0 0;font-size:18px;line-height:1.5}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;margin:24px 0 6px;font-size:14px;color:var(--muted)}
+.keys span::before{content:"";display:inline-block;width:18px;height:0;margin-right:8px;vertical-align:middle;border-top:3px solid var(--c)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:230px;touch-action:pan-y;border-radius:8px}
+.plot text{font:13px var(--ff);fill:var(--muted);font-variant-numeric:tabular-nums}
+.tip{position:absolute;top:4px;padding:8px 12px;border-radius:12px;background:var(--band);color:var(--on-band);font-size:13px;line-height:1.5;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.tip b{font-size:15px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.facts div{min-width:0}
+.facts dt{font-size:13px;line-height:1.4;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.block{margin-top:72px}
+.steps{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;gap:6px 20px;align-items:center;width:100%;padding:16px 22px;border:0;background:none;text-align:left;cursor:pointer;transition:background .15s var(--ease)}
+.step+.step{border-top:1px solid var(--line)}
+.step:hover{background:var(--bg)}
+.step[aria-pressed="true"]{background:var(--tint)}
+.step:focus-visible{outline-offset:-2px;border-radius:0}
+.step b{font-weight:600;font-size:16.5px}
+.step .bar{display:block;height:12px}
+.step .bar i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0;background:var(--sage)}
+.step .out{font-size:15px;font-variant-numeric:tabular-nums}
+.step .out span{display:block;color:var(--muted);font-size:14px}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.finds .tile{padding:20px 22px;gap:6px}
+.finds .tile b{font:500 19px/1.3 var(--ff);letter-spacing:-.015em}
+.finds .sec{font-size:14px}
+.refix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 36px;margin-top:22px}
+.refix .in{margin-top:0;align-content:start}
+.opts{display:grid;gap:18px;margin:0}
+.opts div+div{padding-top:18px;border-top:1px solid var(--line)}
+.opts dt{font-weight:600;font-size:15px}
+.opts dd{margin:4px 0 0}
+.opts .n{font:400 clamp(24px,2.8vw,30px)/1.2 var(--ff);letter-spacing:-.02em}
+.opts .s{color:var(--muted)}
+.banks{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.banks table{width:100%;border-collapse:collapse}
+.banks th,.banks td{padding:16px 22px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.banks thead th{padding-block:12px;border-top:0;font-size:12px;font-weight:600;color:var(--muted)}
+.banks tbody th{font-weight:600;white-space:nowrap}
+.banks a,.how a{color:var(--ink);font-weight:600;text-decoration-color:var(--sage-soft)}
+details.more{border-top:1px solid var(--line)}
+details.more:last-of-type{border-bottom:1px solid var(--line)}
+.more summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;cursor:pointer;list-style:none;font-weight:500;font-size:19px;letter-spacing:-.015em}
+.more summary::-webkit-details-marker{display:none}
+.more[open] .chev{transform:rotate(180deg);color:var(--ink)}
+.how{padding:0 0 22px;max-width:72ch}
+.how p,.how li{margin:0 0 10px}
+.how ul{margin:0;padding-left:1.2em}.how li::marker{color:var(--sage)}
+.years{overflow-x:auto;padding-bottom:22px}
+.years table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.years th,.years td{padding:9px 0 9px 14px;text-align:right;border-top:1px solid var(--line)}
+.years th:first-child,.years td:first-child{padding-left:0;text-align:left}
+.years thead th{border-top:0;font-size:13px;font-weight:600;color:var(--muted);vertical-align:bottom}
+.dock{position:fixed;inset:auto 0 0;z-index:9;display:none;padding:12px max(20px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left));background:var(--band);color:var(--on-band);text-decoration:none;line-height:1.35}
+.dock b{display:block;font-weight:600;font-size:17px}
+.dock span{font-size:14px;color:var(--band-muted)}
+.post-cta .hint{margin:14px 0 0;font-size:14px;font-weight:400}
+@media (max-width:900px){
+ .calc,.refix{grid-template-columns:minmax(0,1fr)}
+ .result{position:static}
+ .dock.on{display:block}
+ body{padding-bottom:72px}
+}
+@media (max-width:760px){
+ .panel{padding:22px 20px}
+ .block{margin-top:56px}
+ .step{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
+ .step .bar{grid-column:1/-1;grid-row:2}
+ .step .out{text-align:right}
+ .finds{grid-template-columns:minmax(0,1fr);gap:10px}
+ .banks thead{display:none}
+ .banks tr{display:grid;gap:8px;padding:16px 18px;border-top:1px solid var(--line)}
+ .banks tr:first-child{border-top:0}
+ .banks th,.banks td{padding:0;border:0}
+ .banks td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--sage)}
+}
+@media (max-width:420px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{font-size:14px;padding:0 4px}.years table{font-size:14px}.years th,.years td{padding-left:8px}}
+</style>
+</head>
+<body>
+<header class="banner">
+ <div class="wrap banner-top">
+  <a class="btn ghost" href="/#join"><span class="long">Get the free tracker</span><span class="short">Free tracker</span></a>
+ </div>
+ <p class="logo"><a href="/"><span class="sr">The Kiwi Hustler</span><span class="logo-art" aria-hidden="true"><i class="ink"></i><i class="leaf"></i></span></a></p>
+</header>
+<main class="wrap">
+ <nav class="views" aria-label="Choose a view"><a class="view" href="/#index">The Index</a><a class="view" href="/#hustle-files">The Hustle Files</a></nav>
+ <p class="crumbs"><a href="/">Home</a> / Mortgage calculator</p>
+ <header class="calc-head">
+  <h1>How soon could you be mortgage-free?</h1>
+  <p>Put in your home loan and see how much time and interest a bit extra could save. It works for any New Zealand bank.</p>
+ </header>
+
+ <div class="calc">
+  <section class="panel" aria-labelledby="h-loan">
+   <h2 id="h-loan">Your home loan</h2>
+   <p id="example">These are example figures. Type over them with yours.</p>
+   <div class="in">
+    <fieldset class="set"><legend>How often do you pay?</legend><div class="seg" id="freq"><button type="button" data-f="w">Weekly</button><button type="button" data-f="f">Fortnightly</button><button type="button" data-f="m">Monthly</button></div></fieldset>
+    <fieldset class="set"><legend>Which do you know?</legend><div class="seg" id="mode"><button type="button" data-m="pay">My repayment</button><button type="button" data-m="term">Years left</button></div></fieldset>
+    <div class="in" id="parts" style="margin:0"></div>
+    <div><button class="btn ghost" id="add" type="button">Add another part of your loan</button><p class="hint" style="margin-top:10px">Is your loan split across different rates? Add each part.</p></div>
+   </div>
+   <hr class="rule">
+   <h2>Pay a bit extra</h2>
+   <div class="in">
+    <div class="field"><label for="extra" id="extraLab">Extra each week</label><span class="money"><input id="extra" inputmode="decimal" autocomplete="off"></span><input id="slide" type="range" min="0" aria-label="Extra each payment"></div>
+    <div class="pair"><div class="field"><label for="lump">Lump sum</label><span class="money"><input id="lump" inputmode="decimal" autocomplete="off"></span></div>
+    <div class="field"><label for="every">How often</label><select id="every"><option value="once">Once, now</option><option value="year">Every year from now</option></select></div></div>
+    <div><button class="link" id="reset" type="button">Start again with the example</button></div>
+   </div>
+  </section>
+
+  <section class="panel result" id="result" aria-label="Your result">
+   <div aria-live="polite"><p class="k" id="k">Mortgage-free in</p><p class="when-free" id="free">…</p><p class="saved" id="saved"></p></div>
+   <div id="graph"><div class="keys" id="keys"></div>
+   <div class="plot"><svg id="svg" role="img" tabindex="0" aria-label="What you owe over time"></svg><div class="tip" id="tip" hidden></div></div></div>
+   <dl class="facts" id="facts"></dl>
+  </section>
+ </div>
+
+ <section class="block" aria-labelledby="h-little">
+  <h2 id="h-little">What a little extra does</h2>
+  <p>Each amount on its own, compared with only your usual repayments. Tap one to use it.</p>
+  <div class="steps" id="steps"></div>
+ </section>
+
+ <section class="block" aria-labelledby="h-find">
+  <h2 id="h-find">Where could it come from?</h2>
+  <p>A few ideas from the index to help you find the extra.</p>
+  <div class="finds">
+   <a class="tile" href="/#idea-negotiate-your-bills"><span class="sec"><i class="d-exp"></i>Expenses</span><b>Negotiate your bills</b></a>
+   <a class="tile" href="/#idea-re-quote-your-insurance-every-year"><span class="sec"><i class="d-exp"></i>Expenses</span><b>Re-quote your insurance every year</b></a>
+   <a class="tile" href="/#idea-rent-a-spare-room-parking-space-or-storage"><span class="sec"><i class="d-inc"></i>Income</span><b>Rent a spare room, parking space or storage</b></a>
+   <a class="tile" href="/#idea-accommodation-supplement"><span class="sec"><i class="d-gov"></i>Government money</span><b>Accommodation Supplement</b></a>
+  </div>
+  <p class="pitch"><a href="/#all">See every idea in the index</a></p>
+ </section>
+
+ <section class="block" aria-labelledby="h-refix">
+  <h2 id="h-refix">When it’s time to refix</h2>
+  <p>See what a new rate would do to your repayments, worked out on what you owe today.</p>
+  <div class="panel refix">
+   <div class="in"><div class="field" id="whichBox" hidden><label for="which">Which part?</label><select id="which"></select></div>
+   <div class="field"><label for="nrate">New interest rate</label><span class="pct"><input id="nrate" inputmode="decimal" autocomplete="off"></span><input id="nslide" type="range" step="0.05" aria-label="New interest rate"></div><p class="hint" id="nhint"></p></div>
+   <dl class="opts" id="opts" aria-live="polite"></dl>
+  </div>
+ </section>
+
+ <section class="block" aria-labelledby="h-banks">
+  <h2 id="h-banks">Check your bank’s limit first</h2>
+  <p>On a floating rate you can usually pay extra whenever you like. On a fixed rate, going over your bank’s limit can mean a charge.</p>
+  <div class="banks"><table>
+   <thead><tr><th scope="col">Bank</th><th scope="col">Raising your repayments</th><th scope="col">Lump sums</th></tr></thead>
+   <tbody>
+    <tr><th scope="row"><a href="https://www.anz.co.nz/personal/home-loans-mortgages/manage/pay-off-loan-faster/" target="_blank" rel="noopener noreferrer">ANZ</a></th><td data-l="Raising your repayments">Up to $250 a week more, if it’s your first extra repayment that year</td><td data-l="Lump sums">Up to 5% of the loan, if it’s your first extra repayment that year</td></tr>
+    <tr><th scope="row"><a href="https://www.asb.co.nz/home-loans-mortgages/fixed-rate-home-loan.html" target="_blank" rel="noopener noreferrer">ASB</a></th><td data-l="Raising your repayments">Up to $500 a fortnight or $1,000 a month more, kept up until the fixed term ends</td><td data-l="Lump sums">May be charged</td></tr>
+    <tr><th scope="row"><a href="https://www.bnz.co.nz/support/home-loans/managing-your-loan/early-repayment-charges" target="_blank" rel="noopener noreferrer">BNZ</a></th><td data-l="Raising your repayments">Counts towards the 5% limit</td><td data-l="Lump sums">Up to 5% of the loan in any 12 months, on a Standard home loan</td></tr>
+    <tr><th scope="row"><a href="https://www.kiwibank.co.nz/personal-banking/home-loans/rates-and-fees/" target="_blank" rel="noopener noreferrer">Kiwibank</a></th><td data-l="Raising your repayments">Counts towards the 5% limit</td><td data-l="Lump sums">Up to 5% of the loan in each year of your fixed term</td></tr>
+    <tr><th scope="row"><a href="https://www.westpac.co.nz/home-loans-mortgages/options/choices-fixed/" target="_blank" rel="noopener noreferrer">Westpac</a></th><td data-l="Raising your repayments">Up to 20% above your minimum repayment</td><td data-l="Lump sums">May be charged</td></tr>
+   </tbody></table></div>
+  <p class="hint" style="margin-top:14px">Last checked 26 Dec 2026. These are short summaries for fixed-rate loans and they can change, so confirm with your bank before you pay. When your fixed rate ends is usually a good time to pay a bigger lump sum without a charge.</p>
+ </section>
+
+ <section class="block">
+  <details class="more" id="yrs"><summary>See it year by year<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="years" id="years"></div></details>
+  <details class="more"><summary>How it’s worked out<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="how"><ul>
+   <li>It assumes a standard loan where each repayment covers the interest and some of what you owe.</li>
+   <li>Interest is worked out for each payment period on what you owe, using a 365-day year. Your first repayment is one period from today.</li>
+   <li>Your interest rate stays the same all the way through. Real rates change each time you refix, so treat the finish date as a guide.</li>
+   <li>Extra money goes to the part with the highest rate first. When one part is paid off, its repayment moves to the next part.</li>
+   <li>Fees and early repayment charges aren’t included. Your bank’s own figures may differ slightly.</li>
+  </ul></div></details>
+ </section>
+
+ <div class="post-cta"><p>Know someone with a mortgage?</p><div class="post-btns"><button class="btn" id="share" type="button">Share this calculator</button><button class="btn ghost" id="mine" type="button">Copy a link with my figures</button></div><p class="hint">Your figures stay in your browser and aren’t saved or sent to us. Only the second button puts them in the link.</p></div>
+
+ <section class="notes"><h2>Disclaimer</h2><p>Not advice: this calculator gives estimates and general information, not financial advice. Rates, fees and bank rules change. Check with your bank or a mortgage adviser before you make a decision.</p></section>
+ <nav class="sitefoot" aria-label="Footer"><a href="/#privacy">Privacy policy</a><a href="/#disclosures">Disclosures</a><span>The Kiwi Hustler</span></nav>
+</main>
+<a class="dock" id="dock" href="#result"><b id="dockA"></b><span id="dockB"></span></a>
+<style>.d-exp{--c:#111412}.d-inc{--c:#4a6650}.d-gov{--c:#55778a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .d-exp{--c:#ecefe9}:root:not([data-theme="light"]) .d-inc{--c:#a9c2a2}:root:not([data-theme="light"]) .d-gov{--c:#9fbccc}}
+:root[data-theme="dark"] .d-exp{--c:#ecefe9}:root[data-theme="dark"] .d-inc{--c:#a9c2a2}:root[data-theme="dark"] .d-gov{--c:#9fbccc}</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+const F={w:{d:7,one:"week",a:"a week",steps:[10,20,50,100],max:500,by:5},f:{d:14,one:"fortnight",a:"a fortnight",steps:[20,40,100,200],max:1000,by:10},m:{d:365/12,one:"month",a:"a month",steps:[50,100,200,400],max:2000,by:25}};
+const EXAMPLE={freq:"w",mode:"pay",parts:[{bal:500000,rate:4.99,pay:675,yrs:25}],extra:50,lump:0,every:"once"};
+const MAXP=6,copy=o=>JSON.parse(JSON.stringify(o)),cent=x=>Math.round((x+Number.EPSILON)*100)/100;
+let S=copy(EXAMPLE),which=0,nrate=null,base,plan;
+const today=(()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5})();
+
+/* the sums */
+const usd=v=>"$"+Math.round(v).toLocaleString("en-NZ"),raw=v=>v.toLocaleString("en-NZ",{minimumFractionDigits:Math.abs(v-Math.round(v))>.004?2:0,maximumFractionDigits:2});
+const about=v=>usd(v>=1000?Math.round(v/100)*100:v);
+const day=d=>new Date(d*864e5),mon=(d,s)=>day(d).toLocaleDateString("en-NZ",{timeZone:"UTC",month:s?"short":"long",year:"numeric"});
+const span=days=>{const m=Math.round(days/30.4375),y=Math.floor(m/12),r=m%12,p=(n,w)=>n+" "+w+(n===1?"":"s");return[y&&p(y,"year"),r&&p(r,"month")].filter(Boolean).join(" ")||"less than a month"};
+const per=(rate,d)=>rate/100*d/365;
+const annuity=(b,i,n)=>i>0?b*i/(1-Math.pow(1+i,-n)):b/n;
+const periods=(b,i,p)=>i>0?(p>b*i?-Math.log(1-b*i/p)/Math.log(1+i):null):p>0?b/p:null;
+const payOf=p=>S.mode==="term"?(p.bal>0&&p.yrs>0?Math.ceil(annuity(p.bal,per(p.rate,F[S.freq].d),p.yrs*365/F[S.freq].d)*100)/100:0):p.pay;
+const live=()=>S.parts.filter(p=>p.bal>0);
+function run(extra,lump,every){
+ const d=F[S.freq].d,L=live().map(p=>({b:cent(p.bal),i:per(p.rate,d),r:p.rate,p:payOf(p)})),W=L.reduce((a,l)=>a+l.p,0)+extra;
+ const owed=()=>L.reduce((a,l)=>a+l.b,0),spread=x=>{for(const l of[...L].sort((a,b)=>b.r-a.r)){if(x<=0)break;const y=Math.min(x,l.b);l.b=cent(l.b-y);x=cent(x-y)}};
+ let int=0,yr=0;const pts=[],cap=Math.ceil(100*365/d);
+ if(lump>0)spread(lump);
+ pts.push([0,owed(),0]);
+ if(owed()<=0)return{end:0,int:0,pts};
+ for(let n=1;n<=cap;n++){
+  for(const l of L){const x=cent(l.b*l.i);l.b=cent(l.b+x);int+=x}
+  let left=W;for(const l of L){const y=Math.min(l.p,l.b);l.b=cent(l.b-y);left=cent(left-y)}
+  spread(left);
+  const y=Math.floor(n*d/365+1e-9);if(y>yr){yr=y;if(every==="year"&&lump>0)spread(lump)}
+  const o=owed();pts.push([n*d,o,int]);
+  if(o<=0)return{end:n*d,int,pts};
+  if(o>1e10)break}
+ return{end:null,int,pts}}
+
+/* the form */
+const num=(v,max)=>Math.min(max,Math.max(0,parseFloat(String(v).replace(/[^\d.]/g,""))||0));
+const box=(id,k,label,val,kind)=>`<div class="field"><label for="${id}">${label}</label><span class="${kind}"><input id="${id}" data-k="${k}" value="${val}" inputmode="decimal" autocomplete="off"></span></div>`;
+function form(){
+ const f=F[S.freq],many=S.parts.length>1,show=v=>v?raw(v):"";
+ for(const b of $("freq").children)b.setAttribute("aria-pressed",b.dataset.f===S.freq);
+ for(const b of $("mode").children)b.setAttribute("aria-pressed",b.dataset.m===S.mode);
+ $("parts").innerHTML=S.parts.map((p,i)=>`<div class="part">${many?`<div class="part-top"><b>Part ${i+1}</b><button class="link" type="button" data-del="${i}" aria-label="Remove part ${i+1}">Remove</button></div>`:""}${box("bal"+i,i+".bal","What you owe",show(p.bal),"money")}<div class="pair">${box("rate"+i,i+".rate","Interest rate",show(p.rate),"pct")}${S.mode==="pay"?box("pay"+i,i+".pay","You pay each "+f.one,show(p.pay),"money"):box("yrs"+i,i+".yrs","Years left",p.yrs?String(p.yrs):"","plain")}</div><p class="hint" id="hint${i}"></p></div>`).join("");
+ $("add").hidden=S.parts.length>=MAXP;
+ $("extraLab").textContent="Extra each "+f.one;$("extra").value=raw(S.extra);$("lump").value=raw(S.lump);$("every").value=S.every;
+ $("slide").step=f.by;$("slide").max=f.max;$("slide").value=S.extra;
+ $("whichBox").hidden=!many;$("which").innerHTML=S.parts.map((p,i)=>`<option value="${i}">Part ${i+1}</option>`).join("");
+ which=Math.min(which,S.parts.length-1);$("which").value=which;
+ rateBox();out()}
+function rateBox(){const r=S.parts[which].rate,v=nrate??Math.round((r+.5)*100)/100;$("nrate").value=raw(v);const s=$("nslide");s.min=Math.max(0,Math.floor((r-3)*2)/2);s.max=Math.ceil((r+3)*2)/2;s.value=v}
+
+/* the answers */
+function out(){
+ const f=F[S.freq],P=live();
+ S.parts.forEach((p,i)=>{const h=$("hint"+i),pay=payOf(p),x=p.bal*per(p.rate,f.d);let t="",w=false;
+  if(p.bal>0&&S.mode==="term")t=p.yrs>0?`That’s about ${usd(pay)} ${f.a}.`:"Add how many years are left.";
+  else if(p.bal>0&&pay<=x){t=pay?`This doesn’t cover the interest, which is about ${usd(x)} ${f.a}.`:"Add what you pay.";w=!!pay}
+  h.textContent=t;h.classList.toggle("warn",w)});
+ $("example").hidden=JSON.stringify(S.parts)!==JSON.stringify(EXAMPLE.parts);
+ base=run(0,0,"once");plan=run(S.extra,S.lump,S.every);
+ const some=P.length>0,ok=some&&plan.end!=null,helps=S.extra>0||S.lump>0;
+ $("graph").hidden=$("facts").hidden=!ok;
+ let k="Mortgage-free in",a,b;
+ if(!some){k="Your result";a="Add your loan";b="Put in what you owe, your interest rate and what you pay."}
+ else if(!ok){k="Your result";a="Not yet";b="These repayments don’t cover the interest, so the loan never gets paid off. Check the figures, or try a higher repayment."}
+ else if(plan.end===0){k="Mortgage-free";a="Today";b="That lump sum pays off everything you owe."}
+ else{a=mon(today+plan.end);
+  if(!helps)b=`That’s ${span(plan.end)} away. Add a bit extra to see what it saves.`;
+  else if(base.end==null)b=`That’s ${span(plan.end)} away. Without the extra, you’d never pay it off.`;
+  else b=`That’s ${span(base.end-plan.end)} sooner, with ${about(base.int-plan.int)} less interest.`}
+ $("k").textContent=k;$("free").textContent=a;$("saved").textContent=b;
+ $("dockA").textContent=ok&&plan.end?k+" "+a:a;$("dockB").textContent=b;
+ if(ok){const x=P.reduce((t,p)=>t+p.bal*per(p.rate,f.d),0),pay=P.reduce((t,p)=>t+payOf(p),0);
+  $("facts").innerHTML=[["Interest still to pay",about(plan.int)],helps&&base.end!=null?["Without the extra",about(base.int)]:["You owe now",usd(P.reduce((t,p)=>t+p.bal,0))],[`Interest in your next ${usd(pay)}`,usd(Math.min(x,pay))]].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join("");
+  $("keys").innerHTML=helps?`<span style="--c:var(--sage)">With extra, clear ${mon(today+plan.end,1)}</span>`+(base.end!=null?`<span style="--c:var(--lvl-off)">Without, clear ${mon(today+base.end,1)}</span>`:`<span style="--c:var(--lvl-off)">Without, never clear</span>`):`<span style="--c:var(--sage)">What you owe</span>`}
+ steps();refix();years(ok,helps);draw()}
+function steps(){const f=F[S.freq];
+ const rs=f.steps.map(x=>[x,run(x,0,"once")]),ok=base.end!=null&&live().length,mx=ok?Math.max(...rs.map(r=>base.end-r[1].end),1):1;
+ $("steps").innerHTML=rs.map(([x,r])=>{const on=S.extra===x;return`<button class="step" type="button" id="st${x}" data-x="${x}" aria-pressed="${on}"><b>$${x} ${f.a}</b><span class="bar" aria-hidden="true"><i style="width:${ok?Math.max(0,(base.end-r.end)/mx*100):0}%"></i></span><span class="out">${ok?`${span(base.end-r.end)} sooner <span>${about(base.int-r.int)} less interest</span>`:r.end!=null&&live().length?"Clear in "+span(r.end):"Not enough yet"}</span></button>`}).join("")}
+function refix(){
+ const f=F[S.freq],p=S.parts[which],b=p.bal,pay=payOf(p),i=per(p.rate,f.d),r=num($("nrate").value,30),i2=per(r,f.d),n=b>0?periods(b,i,pay):null,o=$("opts");
+ $("nhint").textContent=b>0&&pay>0?`Now: ${raw(p.rate)}% and ${usd(pay)} ${f.a}.`:"";
+ if(n==null){o.innerHTML='<div><dt>Nothing to compare yet</dt><dd class="s">Add a loan and a repayment that covers its interest.</dd></div>';return}
+ const same=annuity(b,i2,n),d=same-pay,n2=periods(b,i2,pay),near=Math.abs(d)<.5;
+ let keep;
+ if(n2==null)keep=["Doesn’t cover the interest",`At ${raw(r)}%, the interest alone is about ${usd(b*i2)} ${f.a}.`];
+ else{const g=(n-n2)*f.d,di=(pay*n-b)-(pay*n2-b);keep=near?["Finish at the same time","The rate is about the same as now."]:[`Finish ${span(Math.abs(g))} ${g>0?"sooner":"later"}`,`${about(Math.abs(di))} ${di>0?"less":"more"} interest over the life of the loan.`+(g>0?" Your bank may lower your repayment when your rate drops, so ask to keep it where it is.":"")]}
+ o.innerHTML=`<div><dt>To finish at the same time as now</dt><dd class="n">${usd(same)} ${f.a}</dd><dd class="s">${near?"The same as you pay now.":`${usd(Math.abs(d))} ${f.a} ${d>0?"more":"less"} than you pay now.`}</dd></div><div><dt>If you keep paying ${usd(pay)}</dt><dd class="n">${keep[0]}</dd><dd class="s">${keep[1]}</dd></div>`}
+const at=(r,d)=>{let q=r.pts[Math.min(r.pts.length-1,Math.max(0,Math.floor(d/F[S.freq].d+1e-6)))];return q};
+function years(ok,helps){
+ if(!$("yrs").open||!ok){$("years").innerHTML=ok?"":'<p class="hint">Add your loan to see this.</p>';return}
+ const two=helps&&base.end!=null,N=Math.ceil(Math.max(plan.end,two?base.end:0)/365-1e-9),y0=new Date().getFullYear();let h="";
+ for(let y=1;y<=N;y++){const a=at(plan,y*365),z=at(plan,(y-1)*365),c=two?at(base,y*365):null;h+=`<tr><td>${mon(today+y*365,1)}</td><td>${usd(a[2]-z[2])}</td><td>${usd(a[1])}</td>${two?`<td>${usd(c[1])}</td>`:""}</tr>`}
+ $("years").innerHTML=`<table><thead><tr><th scope="col">Year to</th><th scope="col">Interest paid</th><th scope="col">Left to pay</th>${two?'<th scope="col">Left without the extra</th>':""}</tr></thead><tbody>${h}</tbody></table>`}
+
+/* the chart */
+let geo=null;
+function draw(){
+ const v=$("svg"),w=v.clientWidth,H=v.clientHeight;if(!w||!plan||plan.end==null)return;
+ const helps=S.extra>0||S.lump>0,two=helps,end=Math.max(plan.end,two?(base.end??plan.end*1.6):0,365),top=Math.max(plan.pts[0][1],two?Math.max(...base.pts.filter(p=>p[0]<=end).map(p=>p[1])):0,1)*1.05;
+ const b=H-24,X=d=>d/end*(w-10)+2,Y=m=>b-m/top*(b-18),st=[1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5,1e6,2e6,5e6].find(s=>top/s<=4.5)||1e7;
+ const path=r=>{const a=r.pts.filter(p=>p[0]<=end),s=Math.max(1,Math.floor(a.length/240));return a.filter((p,i)=>i%s===0||i===a.length-1).map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("L")};
+ let g="";for(let m=0;m<=top;m+=st)g+=`<line x1="0" x2="${w}" y1="${Y(m)}" y2="${Y(m)}" stroke="var(--${m?"line":"line-2"})"/>`+(m?`<text x="${w-2}" y="${Y(m)-5}" text-anchor="end">${m>=1e6?"$"+m/1e6+"m":"$"+m/1e3+"k"}</text>`:"");
+ const y0=day(today).getUTCFullYear(),n=end/365,k=n>30?10:n>12?5:n>6?2:1;
+ for(let y=y0+1;y<=y0+n+1;y++){const d=Date.UTC(y,0,1)/864e5-today;if(d>end)break;if(y%k===0&&X(d)>16&&X(d)<w-18)g+=`<text x="${X(d)}" y="${H-6}" text-anchor="middle">${y}</text>`}
+ const p=path(plan),dot=(r,c)=>r.end!=null&&r.end<=end?`<circle cx="${X(r.end)}" cy="${b}" r="5" fill="var(--${c})" stroke="var(--surface)" stroke-width="2"/>`:"";
+ v.innerHTML=g+`<path d="M${p}L${X(0)},${b}Z" fill="var(--sage)" opacity=".1"/>`+(two?`<path d="M${path(base)}" fill="none" stroke="var(--lvl-off)" stroke-width="2" stroke-linejoin="round"/>`:"")+`<path d="M${p}" fill="none" stroke="var(--sage)" stroke-width="3" stroke-linejoin="round"/>`+(two?dot(base,"lvl-off"):"")+dot(plan,"sage")+`<line id="cur" y1="0" y2="${b}" stroke="var(--ink)" visibility="hidden"/>`;
+ v.setAttribute("aria-label",`What you owe over time, falling to zero in ${mon(today+plan.end)}.${two&&base.end!=null?` Without the extra, it reaches zero in ${mon(today+base.end)}.`:""}`);
+ geo={end,w,X,two};hide()}
+let cur=0;
+function tip(d){if(!geo)return;cur=d=Math.max(0,Math.min(geo.end,d));const x=geo.X(d),c=$("cur"),t=$("tip"),v=r=>r.end!=null&&d>=r.end?0:at(r,d)[1];
+ c.setAttribute("x1",x);c.setAttribute("x2",x);c.setAttribute("visibility","visible");t.hidden=false;
+ t.innerHTML=`${mon(today+d,1)}<br><b>${usd(v(plan))}</b> ${geo.two?"with extra":"left to pay"}`+(geo.two?`<br><b>${usd(v(base))}</b> without`:"");
+ const tw=t.offsetWidth;t.style.left=(x+12+tw>geo.w?Math.max(0,x-tw-12):x+12)+"px"}
+const hide=()=>{$("tip").hidden=true;const c=$("cur");if(c)c.setAttribute("visibility","hidden")};
+const sv=$("svg"),move=e=>{if(geo)tip((e.clientX-sv.getBoundingClientRect().left-2)/(geo.w-10)*geo.end)};
+sv.addEventListener("pointermove",move);sv.addEventListener("pointerdown",move);sv.addEventListener("pointerleave",hide);sv.addEventListener("blur",hide);
+sv.addEventListener("keydown",e=>{const k={ArrowRight:365,ArrowLeft:-365}[e.key];if(k){e.preventDefault();tip(cur+k)}});
+const ro=new ResizeObserver(()=>draw());ro.observe(sv);
+
+/* edits */
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;
+ if(k){const[i,n]=k.split(".");S.parts[i][n]=num(t.value,n==="rate"?30:n==="yrs"?60:5e7);if(n==="rate"&&nrate==null)rateBox();out()}
+ else if(t.id==="extra"){S.extra=num(t.value,1e6);$("slide").value=S.extra;out()}
+ else if(t.id==="slide"){S.extra=+t.value;$("extra").value=raw(S.extra);out()}
+ else if(t.id==="lump"){S.lump=num(t.value,5e7);out()}
+ else if(t.id==="nrate"){nrate=num(t.value,30);$("nslide").value=nrate;refix()}
+ else if(t.id==="nslide"){nrate=+t.value;$("nrate").value=raw(nrate);refix()}});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="every"){S.every=t.value;out()}
+ else if(t.id==="which"){which=+t.value;nrate=null;rateBox();refix()}
+ else if(t.dataset.k||["extra","lump","nrate"].includes(t.id)){const v=num(t.value,5e7);t.value=/\.yrs$/.test(t.dataset.k||"")?(v?String(v):""):v||t.id==="extra"||t.id==="lump"?raw(v):""}});
+document.addEventListener("focusin",e=>{if(e.target.matches?.('input[inputmode="decimal"]'))e.target.select()});
+$("freq").onclick=e=>{const f=e.target.dataset.f;if(!f||f===S.freq)return;const m=F[f].d/F[S.freq].d;for(const p of S.parts)p.pay*=m;S.extra=Math.round(S.extra*m*100)/100;S.freq=f;form()};
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(!m||m===S.mode)return;
+ for(const p of S.parts){if(m==="pay")p.pay=payOf(p)||p.pay;else{const n=p.bal>0?periods(p.bal,per(p.rate,F[S.freq].d),p.pay):null;if(n)p.yrs=Math.max(1,Math.min(60,Math.round(n*F[S.freq].d/365*10)/10))}}
+ S.mode=m;form()};
+$("add").onclick=()=>{S.parts.push({bal:0,rate:S.parts.at(-1).rate,pay:0,yrs:S.parts.at(-1).yrs});form();$("bal"+(S.parts.length-1)).focus()};
+$("parts").addEventListener("click",e=>{const d=e.target.dataset.del;if(d==null)return;S.parts.splice(+d,1);nrate=null;form();$("add").focus()});
+$("reset").onclick=()=>{S=copy(EXAMPLE);which=0;nrate=null;form()};
+$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;S.extra=S.extra===+b.dataset.x?0:+b.dataset.x;$("extra").value=raw(S.extra);$("slide").value=S.extra;out();$(b.id)?.focus({preventScroll:true})});
+$("yrs").addEventListener("toggle",()=>out());
+
+/* links: figures only ever go into a link when someone asks for it */
+const HOME=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://kiwihustler.com/mortgage-calculator/";
+function give(btn,url){const was=btn.dataset.t??=btn.textContent;const done=()=>{btn.textContent="Link copied";clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent=was,2200)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(done,()=>prompt("Copy this link",url));else prompt("Copy this link",url)}
+$("share").onclick=()=>{if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:"Mortgage payoff calculator | The Kiwi Hustler",url:HOME}).catch(()=>{});return}give($("share"),HOME)};
+$("mine").onclick=()=>{const r=x=>Math.round(x*100)/100;give($("mine"),HOME+"#my="+[S.freq,S.mode,r(S.extra),r(S.lump),S.every,...S.parts.map(p=>[p.bal,p.rate,p.pay,p.yrs].map(r).join("_"))].join("~"))};
+function load(){const m=/^#my=(.+)$/.exec(location.hash);if(!m)return false;const[f,mode,x,l,ev,...ps]=m[1].split("~"),parts=ps.slice(0,MAXP).map(p=>p.split("_")).map(([b,r,p,y])=>({bal:num(b,5e7),rate:num(r,30),pay:num(p,1e6),yrs:num(y,60)}));
+ if(!F[f]||!parts.length)return false;S={freq:f,mode:mode==="term"?"term":"pay",parts,extra:num(x,1e6),lump:num(l,5e7),every:ev==="year"?"year":"once"};return true}
+addEventListener("hashchange",()=>{if(load()){which=0;nrate=null;form()}});
+load();form();
+const io=new IntersectionObserver(([e])=>$("dock").classList.toggle("on",!e.isIntersecting));io.observe($("free"));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is going back to work worth it? NZ calculator | The Kiwi Hustler</title>
+<meta name="description" content="A free New Zealand calculator for parents. See what you’d really keep from going back to work after tax, childcare, FamilyBoost and Working for Families, for one to five days a week.">
+<link rel="canonical" href="https://kiwihustler.com/back-to-work-calculator/">
+<meta name="theme-color" content="#d9e5d3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b261c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Kiwi Hustler">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Is going back to work worth it?">
+<meta property="og:description" content="A free NZ calculator for parents. See what you’d really keep after tax, childcare, FamilyBoost and Working for Families.">
+<meta property="og:url" content="https://kiwihustler.com/back-to-work-calculator/">
+<meta property="og:image" content="https://kiwihustler.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is going back to work worth it?">
+<meta name="twitter:image" content="https://kiwihustler.com/og-image.png">
+<link rel="stylesheet" href="/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Back to work calculator","url":"https://kiwihustler.com/back-to-work-calculator/","description":"See what you’d really keep from going back to work in New Zealand after tax, childcare, FamilyBoost and Working for Families.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-NZ","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"},"publisher":{"@type":"Organization","name":"The Kiwi Hustler","url":"https://kiwihustler.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Kiwi Hustler","item":"https://kiwihustler.com/"},{"@type":"ListItem","position":2,"name":"Back to work calculator","item":"https://kiwihustler.com/back-to-work-calculator/"}]}
+</script>
+<style>
+[hidden]{display:none!important}
+.calc-head{margin:20px 0 28px;max-width:60ch}
+.calc-head h1{margin:0 0 12px;font:300 clamp(34px,5vw,52px)/1.05 var(--ff);letter-spacing:-.03em;text-wrap:balance}
+.calc-head p{margin:0;color:var(--muted);font-size:18px;line-height:1.5}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:28px;min-width:0}
+.panel h2,.block>h2{margin:0;font:400 clamp(24px,2.8vw,30px)/1.15 var(--ff);letter-spacing:-.02em;text-wrap:balance}
+.panel h2+p,.block>h2+p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.result{position:sticky;top:16px}
+.in{display:grid;gap:18px;margin-top:20px}
+.in .field{margin:0;max-width:none;min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.money{position:relative;display:block}
+.money::before{position:absolute;top:0;line-height:50px;color:var(--muted);pointer-events:none}
+.money::before{content:"$";left:18px}
+.field .money input{padding-left:32px}
+.field select{width:100%;min-height:50px;font-size:16px;font-weight:400;padding-left:18px;background-color:var(--bg)}
+.set{margin:0;padding:0;border:0;min-width:0}
+.set legend{padding:0;margin-bottom:8px;font-weight:600;font-size:14px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--tint)}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(17,20,18,.08),0 2px 8px rgba(17,20,18,.05),inset 0 0 0 1px var(--line)}
+.part{display:grid;gap:14px}
+.part+.part{padding-top:18px;border-top:1px solid var(--line)}
+.part-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.part-top b{font-weight:600}
+.hint{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.hint:empty{display:none}
+.hint.warn{color:var(--ink);font-weight:500}
+.rule{height:1px;margin:28px 0;border:0;background:var(--line)}
+.result .answer{margin:4px 0 0;font:300 clamp(40px,6vw,64px)/1 var(--ff);letter-spacing:-.035em;text-wrap:balance}
+.result .k{margin:0 0 6px;font-weight:500;font-size:clamp(19px,2.2vw,22px);line-height:1.25;letter-spacing:-.015em}
+.result .saved{margin:14px 0 0;font-size:18px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.facts div{min-width:0}
+.facts dt{font-size:13px;line-height:1.4;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.block{margin-top:72px}
+.steps{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.step{display:grid;grid-template-columns:90px minmax(0,1fr) 230px;gap:6px 20px;align-items:center;width:100%;padding:16px 22px;border:0;background:none;text-align:left;cursor:pointer;transition:background .15s var(--ease)}
+.step+.step{border-top:1px solid var(--line)}
+.step:hover{background:var(--bg)}
+.step[aria-pressed="true"]{background:var(--tint)}
+.step:focus-visible{outline-offset:-2px;border-radius:0}
+.step b{font-weight:600;font-size:16.5px}
+.step .bar{display:block;height:12px}
+.step .bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--sage)}
+.step .out{font-size:15px;font-variant-numeric:tabular-nums}
+.step .out span{display:block;color:var(--muted);font-size:14px}
+.pair{align-items:end}
+.step b{white-space:nowrap}
+.step .bar{position:relative;background:linear-gradient(var(--line-2),var(--line-2)) var(--zero) 0/1px 100% no-repeat}
+.step .bar i{position:absolute;top:0;border-radius:4px}
+.step .bar i.home{background:var(--lvl-off)}
+.falls{margin:26px 0 0;padding:0;list-style:none}
+.falls li{display:grid;grid-template-columns:minmax(0,176px) minmax(0,1fr) 68px;gap:4px 16px;align-items:center;padding:7px 0}
+.falls .l{font-size:15px;line-height:1.35}
+.falls .l small{display:block;font-size:13px;color:var(--muted)}
+.falls .bar{position:relative;display:block;height:14px;background:linear-gradient(var(--line-2),var(--line-2)) var(--zero) 0/1px 100% no-repeat}
+.falls .bar i{position:absolute;top:0;height:100%;min-width:2px;border-radius:4px;background:var(--sage-soft)}
+.falls .n{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.falls .pay i{background:var(--lvl-off)}
+.falls .end i{background:var(--sage)}
+.falls .end{margin-top:7px;padding-top:14px;border-top:1px solid var(--line)}
+.falls .end .l,.falls .end .n{font-weight:600}
+.help{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.help table{width:100%;border-collapse:collapse}
+.help th,.help td{padding:16px 22px;text-align:right;vertical-align:top;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.help th:first-child{text-align:left;white-space:normal}
+.help thead th{padding-block:12px;border-top:0;font-size:12px;font-weight:600;color:var(--muted)}
+.help tbody th{font-weight:400}
+.help tbody th span{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--muted)}
+.help a,.how a{color:var(--ink);font-weight:600;text-decoration-color:var(--sage-soft)}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;min-height:44px;cursor:pointer;line-height:1.5}
+.check input{flex:none;width:22px;height:22px;margin:1px 0 0}
+.tip-line{margin:16px 0 0;max-width:62ch}
+.stale{margin:0 0 20px;padding:14px 18px;border:1px solid var(--line-2);border-radius:12px;background:var(--tint)}
+.how h3{margin:20px 0 8px;font:600 15px/1.3 var(--ff)}
+.how h3:first-child{margin-top:0}
+details.more{border-top:1px solid var(--line)}
+details.more:last-of-type{border-bottom:1px solid var(--line)}
+.more summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;cursor:pointer;list-style:none;font-weight:500;font-size:19px;letter-spacing:-.015em}
+.more summary::-webkit-details-marker{display:none}
+.more[open] .chev{transform:rotate(180deg);color:var(--ink)}
+.how{padding:0 0 22px;max-width:72ch}
+.how p,.how li{margin:0 0 10px}
+.how ul{margin:0;padding-left:1.2em}.how li::marker{color:var(--sage)}
+.dock{position:fixed;inset:auto 0 0;z-index:9;display:none;padding:12px max(20px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left));background:var(--band);color:var(--on-band);text-decoration:none;line-height:1.35}
+.dock b{display:block;font-weight:600;font-size:17px}
+.dock span{font-size:14px;color:var(--band-muted)}
+.post-cta .hint{margin:14px 0 0;font-size:14px;font-weight:400}
+@media (max-width:900px){
+ .calc{grid-template-columns:minmax(0,1fr)}
+ .result{position:static}
+ .dock.on{display:block}
+ body{padding-bottom:72px}
+}
+@media (max-width:760px){
+ .panel{padding:22px 20px}
+ .block{margin-top:56px}
+ .step{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
+ .step .bar{grid-column:1/-1;grid-row:2}
+ .step .out{text-align:right}
+ .help th,.help td{padding:14px 0 14px 12px}
+ .help th:first-child{padding-left:18px}
+ .help th:last-child,.help td:last-child{padding-right:18px}
+ .falls li{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}
+ .falls .bar{grid-column:1/-1;grid-row:2;height:12px}
+}
+@media (max-width:420px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{font-size:14px;padding:0 4px}}
+</style>
+</head>
+<body>
+<header class="banner">
+ <div class="wrap banner-top">
+  <a class="btn ghost" href="/#join"><span class="long">Get the free tracker</span><span class="short">Free tracker</span></a>
+ </div>
+ <p class="logo"><a href="/"><span class="sr">The Kiwi Hustler</span><span class="logo-art" aria-hidden="true"><i class="ink"></i><i class="leaf"></i></span></a></p>
+</header>
+<main class="wrap">
+ <nav class="views" aria-label="Choose a view"><a class="view" href="/#index">The Index</a><a class="view" href="/#hustle-files">The Hustle Files</a></nav>
+ <p class="crumbs"><a href="/">Home</a> / Back to work calculator</p>
+ <header class="calc-head">
+  <h1>Is going back to work worth it?</h1>
+  <p>See what you’d really keep after tax, childcare and changes to Working for Families, compared with staying home.</p>
+ </header>
+ <p class="stale" id="stale" hidden>These are the rates that applied until 31 March 2027. Some will have changed since, so treat the answer as a rough guide.</p>
+
+ <div class="calc">
+  <section class="panel" aria-labelledby="h-you">
+   <h2 id="h-you">Your work</h2>
+   <p id="example">These are example figures. Type over them with yours.</p>
+   <div class="in">
+    <fieldset class="set"><legend>Days a week</legend><div class="seg" id="days"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></fieldset>
+    <fieldset class="set"><legend>How are you paid?</legend><div class="seg" id="mode"><button type="button" data-v="y">Yearly salary</button><button type="button" data-v="h">Hourly rate</button></div></fieldset>
+    <div class="pair">
+     <div class="field"><label for="pay" id="payLab"></label><span class="money"><input id="pay" inputmode="decimal" autocomplete="off"></span></div>
+     <div class="field"><label for="hrs">Paid hours a day</label><input id="hrs" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint" id="payHint"></p>
+    <div class="pair">
+     <div class="field"><label for="ks">Your KiwiSaver rate</label><select id="ks"><option value="0">Not paying in</option><option value="3">3% for now</option><option value="3.5">3.5%</option><option value="4">4%</option><option value="6">6%</option><option value="8">8%</option><option value="10">10%</option></select></div>
+     <div class="field"><label for="sl">Student loan</label><select id="sl"><option value="0">No</option><option value="1">Yes</option></select></div>
+    </div>
+    <div class="pair">
+     <div class="field"><label for="trav">Getting to work, a day</label><span class="money"><input id="trav" inputmode="decimal" autocomplete="off"></span></div>
+     <div class="field"><label for="tdays">Days you travel in</label><select id="tdays"><option value="0">Every day</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option></select></div>
+    </div>
+    <p class="hint">Work from home some days? Choose only the days you travel in.</p>
+    <div class="field"><label for="oth">Other work costs, a week</label><span class="money"><input id="oth" inputmode="decimal" autocomplete="off"></span></div>
+   </div>
+   <hr class="rule">
+   <h2>Work benefits</h2>
+   <p>Add what your job pays for that you’d pay for yourself if you stayed home.</p>
+   <div class="in">
+    <div class="pair">
+     <div class="field"><label for="health">Health insurance, a year</label><span class="money"><input id="health" inputmode="decimal" autocomplete="off"></span></div>
+     <div class="field"><label for="life">Life insurance, a year</label><span class="money"><input id="life" inputmode="decimal" autocomplete="off"></span></div>
+    </div>
+    <div class="field"><label for="perk">Other benefits, a year</label><span class="money"><input id="perk" inputmode="decimal" autocomplete="off"></span><p class="hint">Such as income protection, a phone or a car park. Put bonuses in your pay instead.</p></div>
+   </div>
+   <hr class="rule">
+   <h2>Your household</h2>
+   <div class="in">
+    <fieldset class="set"><legend>Who’s at home?</legend><div class="seg" id="par"><button type="button" data-v="1">Me and a partner</button><button type="button" data-v="0">Just me</button></div></fieldset>
+    <div class="field" id="ppayBox"><label for="ppay">Your partner’s yearly pay, before tax</label><span class="money"><input id="ppay" inputmode="decimal" autocomplete="off"></span></div>
+   </div>
+   <hr class="rule">
+   <h2>If you stay home</h2>
+   <div class="in">
+    <div class="field"><label for="side">Side hustle income, a week</label><span class="money"><input id="side" inputmode="decimal" autocomplete="off"></span><p class="hint">After expenses, before tax. This assumes you’d stop it when you go back to work.</p></div>
+    <div class="field" id="benBox"><label for="ben">Benefit you’d stop getting, a week after tax</label><span class="money"><input id="ben" inputmode="decimal" autocomplete="off"></span><p class="hint">Work and Income can tell you how much your benefit would drop.</p></div>
+   </div>
+   <hr class="rule">
+   <h2>Your children</h2>
+   <p>Add every child who depends on you. The number of children changes what you can get.</p>
+   <div class="in">
+    <div class="in" id="kids" style="margin:0"></div>
+    <div><button class="btn ghost" id="add" type="button">Add another child</button></div>
+    <div><button class="link" id="reset" type="button">Start again with the example</button></div>
+   </div>
+  </section>
+
+  <section class="panel result" id="result" aria-label="Your result">
+   <div aria-live="polite"><p class="k" id="k">You’d be better off working by</p><p class="answer" id="ans">…</p><p class="saved" id="say"></p></div>
+   <ul class="falls" id="falls" aria-label="Where your pay goes each week"></ul>
+   <dl class="facts" id="facts"></dl>
+  </section>
+ </div>
+
+ <section class="block" aria-labelledby="h-days">
+  <h2 id="h-days">What each day adds</h2>
+  <p>How one to five days of work compare with staying home. Tap one to use it.</p>
+  <div class="steps" id="steps"></div>
+  <p class="tip-line" id="cross" hidden></p>
+ </section>
+
+ <section class="block" aria-labelledby="h-help">
+  <h2 id="h-help">The help that’s counted</h2>
+  <p>What your household could get each week if you stay home, and if you go back. You need to apply for each one.</p>
+  <div class="help"><table>
+   <thead><tr><th scope="col">Help</th><th scope="col">At home</th><th scope="col">At work</th></tr></thead>
+   <tbody id="help"></tbody></table></div>
+  <label class="check" id="boostBox"><input type="checkbox" id="boost"><span>Include the temporary $50 a week in the in-work tax credit. It’s due to end by 31 March 2027, so untick this if you’re going back after that.</span></label>
+  <p class="tip-line"><b>Before you start,</b> tell Inland Revenue what your new household income will be. If your Working for Families payments don’t change when your pay does, you may have to pay some back.</p>
+  <p class="hint" style="margin-top:14px">Last checked 26 Dec 2026, using rates for 1 April 2026 to 31 March 2027. Inland Revenue and Work and Income decide what you can get.</p>
+ </section>
+
+ <section class="block">
+  <details class="more"><summary>How it’s worked out<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="how"><h3>The sums</h3><ul>
+   <li>It compares a normal week at home, once any paid parental leave has finished, with a normal week at work. You’re paid, and pay for childcare, all year.</li>
+   <li>Tax uses the current income tax rates, the 1.75% ACC levy and the independent earner tax credit if it applies. Student loan repayments are 12% of what you earn over $24,128 a year.</li>
+   <li>Working for Families is the family tax credit and the in-work tax credit. Together they drop by 27.5 cents for every dollar your household earns over $44,900 a year.</li>
+   <li>Best Start is up to $4,041 a year for each child under 3. It drops by 21 cents for every dollar over $79,000.</li>
+   <li>Childcare Subsidy and OSCAR Subsidy are paid by the hour, and depend on your household’s weekly income and how many children you have.</li>
+   <li>Work benefits count at the full amount you enter, however many days you work. Check with your employer, as some offer less if you’re part-time.</li>
+   <li>Side hustle income is taxed like other income and counts towards Working for Families. It’s only included if you stay home.</li>
+   <li>Getting to work is only counted for the days you travel in. When you compare fewer work days than that, it counts every work day.</li>
+   <li>FamilyBoost is 40% of what you pay for early childhood education after any subsidy, up to $1,560 every three months. The most you can get drops by 7 cents for every dollar your household earns over $35,000 in those three months.</li>
+  </ul><h3>What it leaves out</h3><ul>
+   <li>If your baby was born before 1 April 2026, Best Start isn’t reduced until their first birthday, so you may lose less than this shows until then.</li>
+   <li>School holiday care, shared care, child support, and other help such as the Accommodation Supplement and the minimum family tax credit.</li>
+   <li>Tax on work benefits. If your employer pays for an insurance policy in your own name, the premium is taxed as part of your pay, so it’s worth a bit less to you.</li>
+   <li>Your employer’s KiwiSaver money is taxed before it reaches your account, and some employers count it as part of your salary.</li>
+   <li>The extra ACC levies self-employed people pay, and childcare you’d use while doing a side hustle. If you get a benefit, side hustle income can reduce it.</li>
+   <li>Pay rises, sick days and everything money can’t measure.</li>
+  </ul></div></details>
+  <details class="more"><summary>Where the rates come from<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="how"><ul>
+   <li>Inland Revenue: <a href="https://www.ird.govt.nz/working-for-families/types/family-tax-credit" target="_blank" rel="noopener noreferrer">family tax credit</a>, <a href="https://www.ird.govt.nz/working-for-families/types/in-work-tax-credit" target="_blank" rel="noopener noreferrer">in-work tax credit</a>, <a href="https://www.ird.govt.nz/working-for-families/types/best-start" target="_blank" rel="noopener noreferrer">Best Start</a>, <a href="https://www.ird.govt.nz/familyboost/how-much-familyboost-can-you-claim" target="_blank" rel="noopener noreferrer">FamilyBoost</a>, <a href="https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates" target="_blank" rel="noopener noreferrer">ACC levy</a> and <a href="https://www.ird.govt.nz/kiwisaver-changes" target="_blank" rel="noopener noreferrer">KiwiSaver</a></li>
+   <li>Work and Income: <a href="https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026" target="_blank" rel="noopener noreferrer">Childcare Subsidy and OSCAR Subsidy rates</a></li>
+   <li>Ministry of Education: <a href="https://www.education.govt.nz/parents-and-caregivers/early-learning/available-assistance/20-hours-funding-early-childhood-education" target="_blank" rel="noopener noreferrer">20 Hours ECE</a></li>
+  </ul></div></details>
+  <p class="pitch"><a href="/#all">See every idea in the index</a></p>
+ </section>
+
+ <div class="post-cta"><p>Know someone weighing this up?</p><div class="post-btns"><button class="btn" id="share" type="button">Share this calculator</button><button class="btn ghost" id="mine" type="button">Copy a link with my figures</button></div><p class="hint">Your figures stay in your browser and aren’t saved or sent to us. Only the second button puts them in the link.</p></div>
+
+ <section class="notes"><h2>Disclaimer</h2><p>Not advice: this calculator gives estimates and general information, not financial advice. Rates and rules change, and your situation may be different. Check with Inland Revenue and Work and Income before you make a decision.</p></section>
+ <nav class="sitefoot" aria-label="Footer"><a href="/#privacy">Privacy policy</a><a href="/#disclosures">Disclosures</a><span>The Kiwi Hustler</span></nav>
+</main>
+<a class="dock" id="dock" href="#result"><b id="dockA"></b><span id="dockB"></span></a>
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* the rates: 1 April 2026 to 31 March 2027. Update these each April, with the "Last checked" date and the notes on the page */
+const R={
+ until:"2027-03-31",
+ tax:[[15600,.105],[53500,.175],[78100,.3],[180000,.33],[Infinity,.39]],
+ acc:.0175,accMax:156641,
+ ietc:{from:24000,fade:66000,by:.13,max:520},
+ loan:.12,loanFrom:24128,
+ employer:3.5,
+ first:7921,next:6454,inWork:5070,inWorkBoost:2600,inWork4th:780,wffFrom:44900,wffBy:.275,
+ best:4041,bestFrom:79000,bestBy:.21,
+ subsidy:[6.72,5.36,3.75,2.09,0],bands:[[1131,2060,2232,2404],[1301,2370,2557,2748],[1457,2644,2868,3091]],
+ boost:{share:.4,max:1560,from:35000,by:.07,end:57286}
+};
+const EXAMPLE={days:3,mode:"y",sal:65000,rate:31.25,hrs:8,ks:3.5,sl:0,trav:15,tdays:0,oth:0,health:0,life:0,perk:0,par:1,ppay:80000,side:0,ben:0,boost:1,kids:[{a:"u3",fee:85,h:9}]};
+const AGES={u3:"Under 3",ece:"3 to 5, not at school yet",sch:"5 to 13, at school",old:"14 to 18"};
+
+/* the sums */
+const paye=g=>{let t=0,from=0;for(const[to,r]of R.tax){t+=Math.max(0,Math.min(g,to)-from)*r;from=to}return t+Math.min(g,R.accMax)*R.acc};
+const ietc=g=>g<R.ietc.from?0:Math.max(0,R.ietc.max-Math.max(0,g-R.ietc.fade)*R.ietc.by);
+const earn=(s,d)=>s.mode==="h"?s.rate*s.hrs*d*52:s.sal*d/5;
+/* days a week you travel in: 0 means every day you work */
+const trips=(s,d)=>s.tdays?Math.min(s.tdays,d):d;
+/* one household for a year, with you earning g over d days a week (0 days is staying home); x scales the childcare price */
+function home(s,g,d,x=1){
+ const p=s.par?s.ppay:0,inc=g+p,n=s.kids.length,over=t=>Math.floor(Math.max(0,inc-t));
+ const inWork=inc>0&&n&&(d||s.par||!s.ben)?R.inWork+(s.boost?R.inWorkBoost:0)+Math.max(0,n-3)*R.inWork4th:0;
+ const wff=n?Math.max(0,R.first+(n-1)*R.next+inWork-over(R.wffFrom)*R.wffBy):0;
+ const best=Math.max(0,s.kids.filter(k=>k.a==="u3").length*R.best-over(R.bestFrom)*R.bestBy);
+ const credit=v=>wff+best>0?0:ietc(v);
+ const tax=paye(g)-credit(g)+paye(p)-credit(p);
+ const band=n?R.bands[Math.min(n,3)-1].filter(b=>inc/52>=b).length:4,cap=s.par&&!p?9:50;
+ let price=0,ece=0,sub=0;
+ for(const k of s.kids){
+  if(k.a==="old"||!d)continue;
+  const fee=k.fee*x*d,hours=k.h*d,free=k.a==="ece"?Math.min(20,Math.min(6,k.h)*d):0;
+  const paid=hours<3?0:k.a==="sch"?Math.min(20,cap,hours):Math.max(0,Math.min(cap,hours)-free),help=Math.min(fee,paid*R.subsidy[band]);
+  price+=fee;sub+=help;if(k.a!=="sch")ece+=fee-help}
+ const q=inc/4,fb=q<R.boost.end?Math.max(0,Math.min(ece*13*R.boost.share,R.boost.max-Math.max(0,q-R.boost.from)*R.boost.by))/13:0;
+ return{tax:tax/52,wff:wff/52,best:best/52,price,sub,fb}}
+function work(s,d,x=1){
+ const g=earn(s,d),h=s.side*52,a=home(s,h,0),b=home(s,g,d,x),pay=g/52,loan=v=>s.sl?Math.max(0,v-R.loanFrom)*R.loan/52:0;
+ const w={a,b,pay,hours:s.hrs*d,side:s.side-paye(h)/52,tax:b.tax-a.tax+paye(h)/52,ks:pay*s.ks/100,boss:s.ks?pay*Math.min(R.employer,s.ks)/100:0,loan:loan(g)-loan(h),ben:s.par?0:s.ben,wff:b.wff+b.best-a.wff-a.best,care:b.price-b.sub-b.fb,costs:s.trav*trips(s,d)+s.oth,perks:(s.health+s.life+s.perk)/52};
+ w.keep=w.pay+w.perks-w.side-w.tax-w.ks-w.loan-w.ben+w.wff-w.care-w.costs;
+ return w}
+/* the childcare price, before help, that would leave you no better or worse off */
+function evenPrice(s,d){
+ const full=home(s,earn(s,d),d).price;if(!full||work(s,d,0).keep<=0)return null;
+ let lo=0,hi=1;while(work(s,d,hi).keep>0&&hi<1e5)hi*=2;
+ for(let i=0;i<50;i++){const m=(lo+hi)/2;if(work(s,d,m).keep>0)lo=m;else hi=m}
+ return full*lo}
+
+/* the form */
+const copy=o=>JSON.parse(JSON.stringify(o)),MAXK=8;
+const now=new Date(),current=now.toLocaleDateString("en-CA")<=R.until;
+let S=copy(EXAMPLE);if(!current)S.boost=0;
+const usd=v=>{const r=Math.round(v);return(r<0?"−$":"$")+Math.abs(r).toLocaleString("en-NZ")},raw=v=>v.toLocaleString("en-NZ",{minimumFractionDigits:Math.abs(v-Math.round(v))>.004?2:0,maximumFractionDigits:2});
+const plain=v=>String(Math.round(v*100)/100);
+const num=(v,max)=>Math.min(max,Math.max(0,parseFloat(String(v).replace(/[^\d.]/g,""))||0));
+const LIMIT={pay:5e6,hrs:16,trav:1000,oth:5000,health:1e5,life:1e5,perk:1e5,ppay:5e6,side:20000,ben:5000,fee:1000,h:16};
+const press=(id,v)=>{for(const b of $(id).children)b.setAttribute("aria-pressed",b.dataset.v===String(v))};
+function form(){
+ press("days",S.days);press("mode",S.mode);press("par",S.par);
+ const y=S.mode==="y";
+ $("payLab").textContent=y?"Full-time salary":"Pay an hour";$("pay").value=raw(y?S.sal:S.rate);
+ $("hrs").value=plain(S.hrs);$("ks").value=S.ks;$("sl").value=S.sl;$("trav").value=raw(S.trav);$("tdays").value=S.tdays;$("oth").value=raw(S.oth);for(const x of["health","life","perk"])$(x).value=raw(S[x]);$("ppay").value=raw(S.ppay);$("side").value=raw(S.side);$("ben").value=raw(S.ben);$("boost").checked=!!S.boost;
+ $("ppayBox").hidden=!S.par;$("benBox").hidden=!!S.par;
+ const many=S.kids.length>1;
+ $("kids").innerHTML=S.kids.map((k,i)=>`<div class="part">${many?`<div class="part-top"><b>Child ${i+1}</b><button class="link" type="button" data-del="${i}" aria-label="Remove child ${i+1}">Remove</button></div>`:""}<div class="field"><label for="age${i}">Age</label><select id="age${i}" data-k="${i}.a">${Object.entries(AGES).map(([v,t])=>`<option value="${v}"${v===k.a?" selected":""}>${t}</option>`).join("")}</select></div>${k.a==="old"?"":`<div class="pair"><div class="field"><label for="fee${i}">${k.a==="sch"?"After-school care, a day":"Childcare, a day"}</label><span class="money"><input id="fee${i}" data-k="${i}.fee" value="${k.fee?raw(k.fee):""}" placeholder="0" inputmode="decimal" autocomplete="off"></span></div><div class="field"><label for="h${i}">Hours in care, a day</label><input id="h${i}" data-k="${i}.h" value="${k.h?plain(k.h):""}" inputmode="decimal" autocomplete="off"></div></div>`}<p class="hint">${k.a==="ece"?"Use the price after 20 Hours ECE. Up to 6 hours a day and 20 hours a week are free.":k.a==="sch"?"Subsidies only cover approved OSCAR programmes.":k.a==="u3"?"FamilyBoost and the subsidy only cover licensed early childhood education.":""}</p></div>`).join("");
+ $("add").hidden=S.kids.length>=MAXK;
+ out()}
+
+/* the answers */
+function out(){
+ const w=work(S,S.days),ok=w.pay>0,keep=Math.round(w.keep),p=S.days+(S.days===1?" day":" days");
+ const {boost,...mine}=S,{boost:_,...ex}=EXAMPLE;$("example").hidden=JSON.stringify(mine)!==JSON.stringify(ex);
+ $("payHint").textContent=S.mode==="y"?(ok&&S.days<5?`For five days a week. ${p} would be ${usd(w.pay*52)} a year, before tax.`:"The salary for five days a week, before tax."):(ok?`That’s ${usd(w.pay)} a week for ${p}, before tax.`:"Before tax.");
+ let k,a,b;
+ if(!ok){k="Your result";a="Add your pay";b="Put in what you’d earn to see what you’d keep."}
+ else if(keep>0){k="You’d be better off working by";a=usd(keep)+" a week";b=`That’s what’s left of your ${usd(w.pay)} a week in pay for ${p}${S.side?", after giving up your side hustle":""}.${w.perks>=.5?` It includes work benefits worth ${usd(w.perks)} a week.`:""}`+(w.hours?` It works out at $${(w.keep/w.hours).toFixed(2)} for each hour you’re paid.`:"")}
+ else if(keep<0){k="You’d be better off staying home by";a=usd(-keep)+" a week";b=`${w.perks>=.5?"Even with your work benefits, your":"Your"} ${usd(w.pay)} a week in pay for ${p} wouldn’t cover ${S.side?"your costs and the side hustle money you’d give up":"the tax, childcare and other costs"}.`}
+ else{k="Working or staying home";a="About the same";b=`Your ${usd(w.pay)} a week in pay for ${p} would only just cover what it costs you to work.`}
+ $("k").textContent=k;$("ans").textContent=a;$("say").textContent=b;
+ $("dockA").textContent=ok?(keep?k+" "+a:"Working or staying home is about the same"):a;$("dockB").textContent=ok?`${p} a week. Tap to see where your pay goes.`:b;
+ $("falls").hidden=$("facts").hidden=!ok;
+ if(ok){falls(w);
+  const even=evenPrice(S,S.days);
+  $("facts").innerHTML=[["Into your KiwiSaver, with your employer’s share",usd(w.ks+w.boss)+" a week"],w.b.price>0?["Childcare, after help",usd(w.care)+" a week"]:["Childcare","None"],even!=null?["You’d break even if childcare cost",usd(even)+" a week"]:["Your pay, before tax",usd(w.pay)+" a week"]].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}
+ steps();help(w);
+ const f=s=>{const x=home(s,s.side*52,0),y=home(s,earn(s,s.days),s.days);return Math.abs(x.wff)+Math.abs(y.wff)};
+ $("boostBox").hidden=!current||f({...S,boost:1})===f({...S,boost:0});
+ $("stale").hidden=current}
+function falls(w){
+ const help=w.b.sub+w.b.fb,rows=[["Work benefits",w.perks,[S.health&&"health insurance",S.life&&"life insurance",S.perk&&"other benefits"].filter(Boolean).join(", ").replace(/^./,c=>c.toUpperCase()).replace(/, ([^,]*)$/," and $1")],["Side hustle you’d give up",-w.side,n=>`${usd(S.side)}, less ${usd(Math.round(S.side)-n)} tax and ACC`],["Tax and ACC",-w.tax],["KiwiSaver",-w.ks],["Student loan",-w.loan],["Your benefit",-w.ben],[w.wff>0?"More Working for Families":"Less Working for Families",w.wff,S.kids.some(x=>x.a==="u3")?"Includes Best Start":""],["Childcare",-w.care,help>=.5?n=>`${usd(w.b.price)}, less ${usd(Math.round(w.b.price)-n)} in help`:""],[S.trav?S.oth?"Getting there and other costs":"Getting there":"Other work costs",-w.costs,S.trav?`${usd(S.trav)} a day for ${trips(S,S.days)} day${trips(S,S.days)>1?"s":""}`+(S.oth?`, plus ${usd(S.oth)}`:""):""]].filter(r=>Math.abs(r[1])>=.5);
+ let run=w.pay,lo=Math.min(0,w.keep),hi=w.pay;const pts=rows.map(r=>{const from=run;run+=r[1];lo=Math.min(lo,run);hi=Math.max(hi,run);return[from,run]});
+ const X=v=>(v-lo)/(hi-lo)*100,bar=(f,t)=>`<span class="bar" aria-hidden="true"><i style="left:${X(Math.min(f,t))}%;width:${Math.abs(X(t)-X(f))}%"></i></span>`;
+ /* whole dollars that still add up: any rounding gap goes to the row it changes least */
+ const near=rows.map(r=>Math.round(r[1]));let gap=Math.round(w.keep)-Math.round(w.pay)-near.reduce((x,y)=>x+y,0);
+ while(gap&&rows.length){const g=Math.sign(gap),i=rows.map((r,j)=>(r[1]-near[j])*g).reduce((m,v,j,all)=>v>all[m]?j:m,0);near[i]+=g;gap-=g}
+ const li=(c,l,note,f,t,n)=>`<li${c?` class="${c}"`:""}><span class="l">${l}${note?`<small>${note}</small>`:""}</span>${bar(f,t)}<span class="n">${n}</span></li>`;
+ $("falls").style.setProperty("--zero",X(0)+"%");
+ $("falls").innerHTML=li("pay","Your pay","",0,w.pay,usd(w.pay))+rows.map(([l,v,note],i)=>{return li("",l,typeof note==="function"?note(-near[i]):note,...pts[i],(near[i]>0?"+":"")+usd(near[i]))}).join("")+li("end",w.keep<0?"Better off staying home by":"Better off working by","",0,w.keep,usd(Math.abs(w.keep)))}
+function steps(){
+ const r=[1,2,3,4,5].map(d=>work(S,d)),ok=r[0].pay>0,lo=Math.min(0,...r.map(w=>w.keep)),hi=Math.max(0,...r.map(w=>w.keep)),X=v=>(v-lo)/(hi-lo||1)*100;
+ $("steps").style.setProperty("--zero",X(0)+"%");
+ $("steps").innerHTML=r.map((w,i)=>{const d=i+1,k=Math.round(w.keep),add=k-(i?Math.round(r[i-1].keep):0),nth=["","second","third","fourth","fifth"][i];
+  return`<button class="step" type="button" id="st${d}" data-x="${d}" aria-pressed="${S.days===d}"><b>${d} day${d>1?"s":""}</b><span class="bar" aria-hidden="true">${ok?`<i${k<0?' class="home"':""} style="left:${X(Math.min(0,w.keep))}%;width:${Math.abs(X(w.keep)-X(0))}%"></i>`:""}</span><span class="out">${!ok?"Add your pay":k<0?`Better off at home by ${usd(-k)}`:k?`Better off working by ${usd(k)}`:"About the same"}${ok&&i?` <span>The ${nth} day ${add<0?"costs you":"adds"} ${usd(Math.abs(add))}</span>`:""}</span></button>`}).join("");
+ const win=r.map((w,i)=>Math.round(w.keep)>0?i+1:0).filter(Boolean),mixed=ok&&win.length<5;$("cross").hidden=!mixed;
+ $("cross").textContent=!mixed?"":!win.length?"On these figures, staying home comes out ahead however many days you work.":`Working comes out ahead if you do ${win.length>1?win.slice(0,-1).join(", ")+" or "+win.at(-1):win[0]} day${win.at(-1)>1?"s":""} a week.`}
+function help(w){
+ const kids=S.kids.map(k=>k.a),L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`,rows=[[L("https://www.ird.govt.nz/working-for-families/about","Working for Families"),"Family and in-work tax credits. Apply in myIR.",w.a.wff,w.b.wff]];
+ if(kids.includes("u3"))rows.push([L("https://www.ird.govt.nz/working-for-families/types/best-start","Best Start"),"For children under 3. Apply in myIR.",w.a.best,w.b.best]);
+ const e=kids.some(a=>a==="u3"||a==="ece"),s=kids.includes("sch");
+ if(e||s)rows.push([L("https://www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy.html",e&&s?"Childcare and OSCAR Subsidies":e?"Childcare Subsidy":"OSCAR Subsidy"),"Paid to your provider. Apply with Work and Income.",w.a.sub,w.b.sub]);
+ if(e)rows.push([L("https://www.ird.govt.nz/familyboost","FamilyBoost"),"Claim every three months in myIR with your invoices.",w.a.fb,w.b.fb]);
+ $("help").innerHTML=rows.map(([n,t,a,b])=>`<tr><th scope="row">${n}<span>${t}</span></th><td>${usd(a)}</td><td>${usd(b)}</td></tr>`).join("")}
+
+/* edits */
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;
+ if(t.tagName==="SELECT"||t.type==="checkbox")return;
+ if(k){const[i,n]=k.split(".");S.kids[i][n]=num(t.value,LIMIT[n]);out()}
+ else if(t.id==="pay"){S[S.mode==="y"?"sal":"rate"]=num(t.value,LIMIT.pay);out()}
+ else if(t.id in LIMIT){S[t.id]=num(t.value,LIMIT[t.id]);out()}});
+document.addEventListener("change",e=>{const t=e.target,k=t.dataset.k;
+ if(t.id==="boost"){S.boost=t.checked?1:0;out()}
+ else if(["ks","sl","tdays"].includes(t.id)){S[t.id]=+t.value;out()}
+ else if(k&&t.tagName==="SELECT"){const c=S.kids[+k.split(".")[0]],was=c.a;c.a=t.value;if((was==="sch")!==(c.a==="sch"))c.h=c.a==="sch"?3:9;form();$(t.id).focus()}
+ else if(k){const n=k.split(".")[1],v=num(t.value,LIMIT[n]);t.value=v?(n==="h"?plain:raw)(v):""}
+ else if(t.id in LIMIT){const v=num(t.value,LIMIT[t.id]);t.value=t.id==="hrs"?plain(v):raw(v)}});
+document.addEventListener("focusin",e=>{if(e.target.matches?.('input[inputmode="decimal"]'))e.target.select()});
+$("days").onclick=e=>{const v=+e.target.dataset.v;if(v){S.days=v;press("days",v);out()}};
+$("mode").onclick=e=>{const v=e.target.dataset.v;if(!v||v===S.mode)return;const y=S.hrs*5*52;
+ if(v==="h"&&y)S.rate=Math.round(S.sal/y*100)/100;if(v==="y"&&Math.abs(S.sal/y-S.rate)>.006)S.sal=Math.round(S.rate*y);S.mode=v;form()};
+$("par").onclick=e=>{const v=e.target.dataset.v;if(v){S.par=+v;form()}};
+$("add").onclick=()=>{S.kids.push({a:"ece",fee:0,h:9});form();$("age"+(S.kids.length-1)).focus()};
+$("kids").addEventListener("click",e=>{const d=e.target.dataset.del;if(d==null)return;S.kids.splice(+d,1);form();$("add").focus()});
+$("reset").onclick=()=>{S=copy(EXAMPLE);if(!current)S.boost=0;form()};
+$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;S.days=+b.dataset.x;press("days",S.days);out();$(b.id)?.focus({preventScroll:true})});
+
+/* links: figures only ever go into a link when someone asks for it */
+const HOME=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://kiwihustler.com/back-to-work-calculator/";
+function give(btn,url){const was=btn.dataset.t??=btn.textContent;const done=()=>{btn.textContent="Link copied";clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent=was,2200)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(done,()=>prompt("Copy this link",url));else prompt("Copy this link",url)}
+$("share").onclick=()=>{if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:"Is going back to work worth it? | The Kiwi Hustler",url:HOME}).catch(()=>{});return}give($("share"),HOME)};
+$("mine").onclick=()=>{const r=x=>Math.round(x*100)/100;give($("mine"),HOME+"#my="+[S.days,S.mode,S.sal,S.rate,S.hrs,S.ks,S.sl,S.trav,S.tdays,S.oth,S.health,S.life,S.perk,S.par,S.ppay,S.side,S.ben,S.boost,...S.kids.map(k=>[k.a,r(k.fee),r(k.h)].join("_"))].map(v=>typeof v==="number"?r(v):v).join("~"))};
+function load(){const m=/^#my=(.+)$/.exec(location.hash);if(!m)return false;
+ const[d,mode,sal,rate,hrs,ks,sl,trav,tdays,oth,health,life,perk,par,ppay,side,ben,boost,...ks2]=m[1].split("~"),kids=ks2.slice(0,MAXK).map(x=>x.split("_")).filter(x=>Object.hasOwn(AGES,x[0])).map(([a,f,h])=>({a,fee:num(f,LIMIT.fee),h:num(h,LIMIT.h)}));
+ if(!/^[1-5]$/.test(d)||!kids.length)return false;
+ S={days:+d,mode:mode==="h"?"h":"y",sal:num(sal,5e6),rate:num(rate,5e6),hrs:num(hrs,16),ks:[0,3,3.5,4,6,8,10].includes(+ks)?+ks:3.5,sl:sl==="1"?1:0,trav:num(trav,LIMIT.trav),tdays:/^[1-4]$/.test(tdays)?+tdays:0,oth:num(oth,LIMIT.oth),health:num(health,LIMIT.health),life:num(life,LIMIT.life),perk:num(perk,LIMIT.perk),par:par==="0"?0:1,ppay:num(ppay,5e6),side:num(side,LIMIT.side),ben:num(ben,LIMIT.ben),boost:current&&boost!=="0"?1:0,kids};return true}
+addEventListener("hashchange",()=>{if(load())form()});
+load();form();
+const io=new IntersectionObserver(([e])=>$("dock").classList.toggle("on",!e.isIntersecting));io.observe($("ans"));
+}
+</script>
+</body>
+</html>
