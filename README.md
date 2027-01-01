@@ -4,7 +4,7 @@ The website at https://kiwihustler.com/: a Kiwi guide to side hustles, everyday 
 
 ## What's here
 
-- `public/index.html` is the home page and index. The index entries are in the `DATA` list inside it; Hustle Files posts are listed in its `ARTICLES` list.
+- `public/index.html` is the home page and index. The index entries are in the `DATA` list inside it; Hustle Files posts are listed in its `ARTICLES` list. To mark a new entry with a "New" badge, give it `nw` set to the date it goes live (`YYYY-MM-DD`). The badge disappears by itself 30 days later (`NEW_DAYS`).
 - `public/site.css` holds the styles shared by every page.
 - `public/hustle-files/<slug>/index.html` is one page per Hustle Files post, so Google can find each post. For a new post, copy `hello-world`, add it to `ARTICLES` (with `href`), `sitemap.xml` and `feed.xml`.
 - `public/mortgage-calculator/index.html` is the mortgage payoff calculator. Everything runs in the visitor's browser. The table of bank limits on extra repayments has a "Last checked" date to keep current.

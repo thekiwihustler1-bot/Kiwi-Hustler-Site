@@ -139,6 +139,7 @@ select:hover{border-color:var(--sage)}
 .head[aria-expanded="true"]{background:var(--tint)}
 .head:focus-visible{outline-offset:-2px;border-radius:0}
 .name b{display:block;font:600 16.5px/1.35 var(--ff);letter-spacing:-.005em}
+.new{display:inline-block;vertical-align:2px;margin-left:4px;font:700 11px/1 var(--ff);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:var(--sage);color:var(--on-sage)}
 .meta{display:contents}
 .sec{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .sec i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
